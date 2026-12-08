@@ -1,6 +1,6 @@
 "use client";
 
-// src/hooks/use-playlist-creation.ts
+// hooks/use-playlist-creation.ts
 // YouTube プレイリスト作成の共通処理(賛美歌一覧・ランダム選択で共用)。
 //  - 作成して完了まで待つ(進捗を progress に出す)
 //  - 完了したら「YouTubeへ移動しますか」を確認する

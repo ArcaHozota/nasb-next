@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/home/page.tsx
+// app/home/page.tsx
 // 旧 views/HomeView.vue を移植
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";

@@ -1,4 +1,4 @@
-// src/lib/form.ts
+// lib/form.ts
 // フォーム画面で共通利用する小さなヘルパー。
 import { EMPTY_STRING } from "@/lib/constants";
 

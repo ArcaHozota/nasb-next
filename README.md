@@ -57,7 +57,7 @@ pnpm dev                 # 開発サーバー(http://localhost:3000)
 
 | コマンド          | 内容                                                |
 | ----------------- | --------------------------------------------------- |
-| `pnpm test`       | Jest でユニットテストを一括実行。`src/**/*.test.ts` |
+| `pnpm test`       | Jest でユニットテストを一括実行。`**/*.test.ts` |
 | `pnpm test:watch` | ユニットテストを変更のたびに実行                    |
 | `pnpm e2e`        | 画面を通したテスト(Playwright)。`e2e/`              |
 | `pnpm typecheck`  | 型チェック(`tsc --noEmit`)                          |

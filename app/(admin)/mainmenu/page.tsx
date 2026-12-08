@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/(admin)/mainmenu/page.tsx
+// app/(admin)/mainmenu/page.tsx
 // 旧 views/MainMenu.vue を移植
 import { useEffect } from "react";
 import { useGuardedNavigation } from "@/hooks/use-guarded-navigation";

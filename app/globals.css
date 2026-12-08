@@ -1,4 +1,4 @@
-/* Google Fonts は next/font(src/app/fonts.ts)で自前配信し、<html> に付けた CSS 変数で参照する。
+/* Google Fonts は next/font(app/fonts.ts)で自前配信し、<html> に付けた CSS 変数で参照する。
    (以前の @import url("https://fonts.googleapis.com/...") は描画をブロックするため廃止) */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -50,7 +50,7 @@ button:not(:disabled) {
   --input: #d1d5db;
   /* 従来の入力欄(border-gray-300)と同じ濃さ */
   --ring: #800020;
-  /* フォント(src/app/fonts.ts で Fontsource から読み込み)。フォント名だけを入れる */
+  /* フォント(app/fonts.ts で Fontsource から読み込み)。フォント名だけを入れる */
   --font-noto-serif-jp: "Noto Serif JP";
   --font-noto-serif-kr: "Noto Serif KR";
   --font-noto-sans-jp: "Noto Sans JP";

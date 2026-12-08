@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/confirm-dialog.tsx
+// components/confirm-dialog.tsx
 // アプリ共通の確認ダイアログ。見た目は聖書章節入力の「上書きの確認」(shadcn/ui の AlertDialog)にそろえ、
 // ボタンは常に「いいえ」「はい」にする。
 //   タイトルは次の3つだけを使う:

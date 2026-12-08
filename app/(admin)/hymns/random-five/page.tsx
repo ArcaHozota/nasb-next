@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/(admin)/hymns/random-five/page.tsx
+// app/(admin)/hymns/random-five/page.tsx
 // 旧 views/RandomFive.vue を移植
 // shadcn/ui 版: 検索欄 = InputGroup、結果一覧 = Item(日本語名/韓国語名の2行表示)、
 // 読み込み中 = Skeleton、結果なし = Empty、読み込みアイコン = Spinner。

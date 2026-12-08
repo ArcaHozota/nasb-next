@@ -1,4 +1,4 @@
-// src/stores/csrf.ts
+// stores/csrf.ts
 import { create } from "zustand";
 import api from "@/lib/api/axios";
 import { EMPTY_STRING } from "@/lib/constants";

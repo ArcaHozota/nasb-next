@@ -1,4 +1,4 @@
-// src/stores/feedback.ts
+// stores/feedback.ts
 import { create } from "zustand";
 import { toast as sonnerToast } from "sonner";
 import { EMPTY_STRING } from "@/lib/constants";

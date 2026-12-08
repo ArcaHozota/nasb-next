@@ -1,4 +1,4 @@
-// src/lib/key-signature.ts
+// lib/key-signature.ts
 // 楽譜で扱う長調12種の並び順、調号と日本語名。
 // ト音記号の五線譜に調号(♯・♭)を描くための位置もここで決める。
 

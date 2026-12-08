@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/providers.tsx
+// app/providers.tsx
 // 旧 src/main.ts の App起動処理(pinia/router/VueQueryPlugin登録、マウント前CSRF取得)に相当。
 // 401(セッション切れ)の処理は api/axios.ts のレスポンスインターセプターが行う。
 import { useEffect, useRef } from "react";

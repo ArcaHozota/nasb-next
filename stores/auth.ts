@@ -1,4 +1,4 @@
-// src/stores/auth.ts
+// stores/auth.ts
 import { create } from "zustand";
 import axios from "axios";
 import api from "@/lib/api/axios";

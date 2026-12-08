@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/login/page.tsx
+// app/login/page.tsx
 // 旧 views/LoginView.vue を移植
 import { useState } from "react";
 import { useRouter } from "next/navigation";

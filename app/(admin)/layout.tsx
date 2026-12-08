@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/(admin)/layout.tsx
+// app/(admin)/layout.tsx
 // 旧 layouts/AdminLayout.vue + router/index.ts の requiresAuth ガードを統合したもの。
 // (admin)グループ配下の全画面がこのlayoutを経由するため、認証チェックはここに集約する。
 import { useEffect, useRef, useState } from "react";

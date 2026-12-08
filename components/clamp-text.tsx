@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/clamp-text.tsx
+// components/clamp-text.tsx
 // 最大 n 行で「…」省略するテキスト。実際に省略されている時だけ、ホバーで全文をツールチップ表示する
 // (省略されていない短い名称にまでツールチップが出るとうるさいため)。
 import { useRef, useState } from "react";

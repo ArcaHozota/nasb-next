@@ -16,11 +16,11 @@ export default defineConfig([
   },
   {
     // shadcn/ui の生成コードは、該当ルールだけを除外して公式版のまま管理する。
-    files: ["src/hooks/use-mobile.ts", "src/components/ui/carousel.tsx"],
+    files: ["hooks/use-mobile.ts", "components/ui/carousel.tsx"],
     rules: { "react-hooks/set-state-in-effect": "off" },
   },
   {
-    files: ["src/components/ui/sidebar.tsx"],
+    files: ["components/ui/sidebar.tsx"],
     rules: { "react-hooks/purity": "off" },
   },
   // Playwright の出力(E2E を動かすと作られる HTML レポートなど)はソースではないので対象外

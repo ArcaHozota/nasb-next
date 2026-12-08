@@ -1,4 +1,4 @@
-// src/lib/constants.ts
+// lib/constants.ts
 export const DELAY_APOLOGY = "すみませんが、当機能はまだ実装されておりません";
 
 export const EMPTY_STRING = "";

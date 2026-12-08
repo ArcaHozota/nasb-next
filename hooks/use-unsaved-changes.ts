@@ -1,6 +1,6 @@
 "use client";
 
-// src/hooks/use-unsaved-changes.ts
+// hooks/use-unsaved-changes.ts
 // 編集内容があるあいだだけ、次の動作に対してブラウザ標準の確認を出す。
 //  - タブ/ブラウザを閉じる、Ctrl+R などの再読み込み、アドレス欄から別サイトへ移動
 // 画面内のリンク(サイドバー等)は beforeunload が動かないため、(admin)/layout.tsx が

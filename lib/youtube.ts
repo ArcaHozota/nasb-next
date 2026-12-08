@@ -1,4 +1,4 @@
-// src/lib/youtube.ts
+// lib/youtube.ts
 // YouTube連携まわりの共通処理。
 
 import api from "@/lib/api/axios";

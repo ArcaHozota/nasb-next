@@ -1,4 +1,4 @@
-// src/app/fonts.ts
+// app/fonts.ts
 // フォントはすべてビルド時にネットワークへ出ずに自前配信する。
 // (next/font/google はビルド中に Google へ数百件を並列取得するため、
 //  Colima 上の Jenkins ビルドで接続数制限にかかり ETIMEDOUT で失敗していた)
@@ -23,7 +23,7 @@ import localFont from "next/font/local";
 
 // ロゴ(.effect-shine)用。ラテン文字だけの小さいファイルなので next/font/local で先読みする
 export const niconne = localFont({
-  src: "../../node_modules/@fontsource/niconne/files/niconne-latin-400-normal.woff2",
+  src: "../node_modules/@fontsource/niconne/files/niconne-latin-400-normal.woff2",
   weight: "400",
   display: "swap",
   variable: "--font-niconne",

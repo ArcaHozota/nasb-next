@@ -1,4 +1,4 @@
-// src/lib/score-keys.ts
+// lib/score-keys.ts
 // 楽譜が登録されている調の一覧(GET /hymns/{id}/score?keysOnly=true)の取得。
 // ホーム・賛美歌一覧の両方から使い、React Query のキャッシュを共有する。
 // 同じ曲の𝄞を続けて押したときに、毎回サーバーへ問い合わせないようにするため。

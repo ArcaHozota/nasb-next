@@ -82,7 +82,7 @@ Next.js App Router がページと共通レイアウトを構成し、ブラウ�
 | `/error`             | エラー                 | 認証・PC 幅。`errMsg` を URI デコード・UTF-8 Base64 復号して表示。失敗時は既定文言 |
 | その他               | 404                    | 存在しないパスの案内とホームへのリンク                                             |
 
-`src/app/(admin)` は URL に含まれないルートグループであり、管理画面の認証確認と共通レイアウトを適用する。`src/app/error.tsx` は描画エラーを受け止める境界で、URL の `/error` 画面とは別のものである。
+`app/(admin)` は URL に含まれないルートグループであり、管理画面の認証確認と共通レイアウトを適用する。`app/error.tsx` は描画エラーを受け止める境界で、URL の `/error` 画面とは別のものである。
 
 PC ホームは金彩の装飾写本をイメージした見開きとし、左の目次を1ページ10曲、右を選択曲の詳細とする。「前」「次」のボタンで、StPageFlip の soft ページと同じように紙を折ってめくる。ページの角をマウスや指でつかんでめくる操作は設けない。ページや検索が変わると先頭曲を選択し直し、目次内は上下キーでも移動できる。ホームの曲詳細では、オリジナルキーを優先して初期選択し、なければ並び順の最初の調を選ぶ。調の切り替えで五線譜の調号を変え、五線譜を押すと選択中の調の楽譜を取得する。
 
@@ -102,7 +102,7 @@ PC ホームは金彩の装飾写本をイメージした見開きとし、左�
 | CSRF             | `token`、`headerName`、`parameterName`。要求時にはヘッダーを使用                                    |
 | プレイリスト処理 | `playlistId`、`playlistUrl`、状態 `state`、対象件数 `total`、追加済み件数 `added`、任意の `message` |
 
-上記は画面・API 上の論理項目であり、物理テーブル定義ではない。賛美歌の19桁の Snowflake ID は JavaScript の数値精度を避けるため文字列で扱う。`snippet` は取得・生成するが、現行のホーム・管理一覧では表示しない。型の主な定義は [src/lib/api/hymns.ts](../src/lib/api/hymns.ts) と [src/lib/local-search.ts](../src/lib/local-search.ts) にある。
+上記は画面・API 上の論理項目であり、物理テーブル定義ではない。賛美歌の19桁の Snowflake ID は JavaScript の数値精度を避けるため文字列で扱う。`snippet` は取得・生成するが、現行のホーム・管理一覧では表示しない。型の主な定義は [lib/api/hymns.ts](../lib/api/hymns.ts) と [lib/local-search.ts](../lib/local-search.ts) にある。
 
 ## 4. 詳細設計
 
@@ -110,17 +110,17 @@ PC ホームは金彩の装飾写本をイメージした見開きとし、左�
 
 | 領域                             | 責務                                                                                                                              |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/layout.tsx`・`fonts.ts` | HTML の言語・タイトル・アイコン、全体の CSS・フォントと Provider の適用                                                           |
-| `src/app/providers.tsx`          | QueryClientProvider、共通 TooltipProvider、FeedbackHost、起動時 CSRF 取得                                                         |
-| `src/app` 配下の `page.tsx`      | 画面と画面単位の状態。`(admin)/layout.tsx` は認証確認・セッション確認・共通ナビゲーション                                         |
-| `src/components`                 | 賛美歌フォーム、楽譜登録、歌詞、調の選択、赤字エディタ、通知等の共通部品                                                          |
-| `src/components/home`            | PC ホームの見開き表示と、SVG で調号を描く五線譜                                                                                   |
-| `src/components/ui`              | shadcn/ui CLI が生成する Base UI + Nova の公式部品。Button、Dialog、Sidebar、Table、Carousel 等                                   |
-| `src/stores`                     | Zustand による認証（auth）、CSRF（csrf）、通知・確認（feedback）、未保存状態（unsaved-guard）、作成中のプレイリスト（playlist-job） |
-| `src/hooks`                      | ホームの画面幅判定、遅延反映、未保存確認、プレイリスト作成の共通処理。`use-mobile.ts` は公式 Sidebar に付属する生成ファイル       |
-| `src/lib`                        | 検索、歌詞照合、調号、ダウンロード、プレイリストのポーリング、入力検証、ページ番号等。`utils.ts` は shadcn/ui の `cn`             |
-| `src/lib/api`                    | Axios 共通設定、賛美歌 API の型・取得関数・クエリキー                                                                             |
-| `src/app/globals.css`            | デザイントークン、ガラス表現、書体のクラス、赤字エディタ、見開きホーム                                                            |
+| `app/layout.tsx`・`fonts.ts` | HTML の言語・タイトル・アイコン、全体の CSS・フォントと Provider の適用                                                           |
+| `app/providers.tsx`          | QueryClientProvider、共通 TooltipProvider、FeedbackHost、起動時 CSRF 取得                                                         |
+| `app` 配下の `page.tsx`      | 画面と画面単位の状態。`(admin)/layout.tsx` は認証確認・セッション確認・共通ナビゲーション                                         |
+| `components`                 | 賛美歌フォーム、楽譜登録、歌詞、調の選択、赤字エディタ、通知等の共通部品                                                          |
+| `components/home`            | PC ホームの見開き表示と、SVG で調号を描く五線譜                                                                                   |
+| `components/ui`              | shadcn/ui CLI が生成する Base UI + Nova の公式部品。Button、Dialog、Sidebar、Table、Carousel 等                                   |
+| `stores`                     | Zustand による認証（auth）、CSRF（csrf）、通知・確認（feedback）、未保存状態（unsaved-guard）、作成中のプレイリスト（playlist-job） |
+| `hooks`                      | ホームの画面幅判定、遅延反映、未保存確認、プレイリスト作成の共通処理。`use-mobile.ts` は公式 Sidebar に付属する生成ファイル       |
+| `lib`                        | 検索、歌詞照合、調号、ダウンロード、プレイリストのポーリング、入力検証、ページ番号等。`utils.ts` は shadcn/ui の `cn`             |
+| `lib/api`                    | Axios 共通設定、賛美歌 API の型・取得関数・クエリキー                                                                             |
+| `app/globals.css`            | デザイントークン、ガラス表現、書体のクラス、赤字エディタ、見開きホーム                                                            |
 | `public/assets`                  | 背景画像、メニュー用 SVG 等。固定パスで配信                                                                                       |
 | `e2e`                            | API モックと Playwright による画面操作テスト                                                                                      |
 
@@ -128,21 +128,21 @@ Next.js 16、React 19、TypeScript、Tailwind CSS v4、shadcn/ui（Base UI + Nov
 
 #### ソースの構成と命名
 
-構成は `create-next-app`（TypeScript・ESLint・Tailwind CSS・App Router・`--src-dir`、import alias `@/*`）と `shadcn init`（Next.js テンプレート）の生成物に揃える。`src/` は `create-next-app` の選択肢の一つで、アプリのコードを `src/` に、設定ファイルをリポジトリ直下に置く。[tsconfig.json](../tsconfig.json)・[eslint.config.mjs](../eslint.config.mjs)・[postcss.config.mjs](../postcss.config.mjs) は雛形の内容を基準とし、`target` は E2E のモックが BigInt リテラルを使うため ES2020 とする。[components.json](../components.json) の別名は `@/components`・`@/components/ui`・`@/lib`・`@/lib/utils`・`@/hooks` とする。
+構成は `create-next-app` の既定（TypeScript・ESLint・Tailwind CSS・App Router、`src/` ディレクトリなし、import alias `@/*`）と `shadcn init`（Next.js テンプレート）の生成物に揃える。`app`・`components`・`hooks`・`lib` と、設定ファイルをリポジトリ直下に置き、`@/*` は直下を指す。[tsconfig.json](../tsconfig.json)・[eslint.config.mjs](../eslint.config.mjs)・[postcss.config.mjs](../postcss.config.mjs) は雛形の内容を基準とし、`target` は E2E のモックが BigInt リテラルを使うため ES2020 とする。[components.json](../components.json) の別名は `@/components`・`@/components/ui`・`@/lib`・`@/lib/utils`・`@/hooks` とする。
 
-雛形にないフォルダは、Zustand のストアを `src/stores`、API の通信を `src/lib/api` に置く。`src/app` 直下に API 用のフォルダを置かないのは、Next.js のルートハンドラー（`app/api`）と混同しないためである。ファイル名は shadcn/ui の生成物に合わせてケバブケース（例: `confirm-dialog.tsx`・`local-search.ts`・`use-mobile.ts`）とし、部品・関数の名前は従来どおりパスカルケース・キャメルケースとする。Next.js が決めるファイル名（`page.tsx`・`layout.tsx`・`error.tsx` 等）と、ルートグループ・`globals.css` 等はそのまま使う。
+雛形にないフォルダは、Zustand のストアを `stores`、API の通信を `lib/api` に置く。`app` 直下に API 用のフォルダを置かないのは、Next.js のルートハンドラー（`app/api`）と混同しないためである。ファイル名は shadcn/ui の生成物に合わせてケバブケース（例: `confirm-dialog.tsx`・`local-search.ts`・`use-mobile.ts`）とし、部品・関数の名前は従来どおりパスカルケース・キャメルケースとする。Next.js が決めるファイル名（`page.tsx`・`layout.tsx`・`error.tsx` 等）と、ルートグループ・`globals.css` 等はそのまま使う。
 
 #### shadcn/ui 公式部品とアプリ固有の処理
 
-shadcn/ui のスタイルは [components.json](../components.json) の `base-nova` で指定する。**公式部品は CLI の生成コードをそのまま使用し、生成ファイルの直接編集を禁止する。** 対象は `src/components/ui/` 配下と `src/hooks/use-mobile.ts` など、公式部品とともに生成されるファイルとする。公式部品の追加・更新は shadcn/ui CLI で生成または再生成する。
+shadcn/ui のスタイルは [components.json](../components.json) の `base-nova` で指定する。**公式部品は CLI の生成コードをそのまま使用し、生成ファイルの直接編集を禁止する。** 対象は `components/ui/` 配下と `hooks/use-mobile.ts` など、公式部品とともに生成されるファイルとする。公式部品の追加・更新は shadcn/ui CLI で生成または再生成する。
 
 Dialog、Popover、Select、メニューなどの操作とフォーカス管理は Base UI が担い、既存要素との組み合わせには `render` を使う。ボタンの外観を持つリンクには `buttonVariants` を使い、リンクとしてのセマンティクスを保つ。
 
-クラス名の結合には shadcn/ui の `cn` を使う。[src/lib/utils.ts](../src/lib/utils.ts) は `shadcn migrate cn` の形（`cn` パッケージの再エクスポート）とし、公式部品とアプリ側で同じ結合・競合解決を使う。`clsx`・`tailwind-merge` は使わない。
+クラス名の結合には shadcn/ui の `cn` を使う。[lib/utils.ts](../lib/utils.ts) は `shadcn migrate cn` の形（`cn` パッケージの再エクスポート）とし、公式部品とアプリ側で同じ結合・競合解決を使う。`clsx`・`tailwind-merge` は使わない。
 
-`src/app/globals.css` では `shadcn/tailwind.css` の共通ユーティリティを読み込み、アプリの配色を定義する。本人情報の YouTube 連携スイッチの寸法や「廃棄」ボタンの配色など、画面固有の指定はアプリ側の CSS や呼び出し側の `className` で行う。
+`app/globals.css` では `shadcn/tailwind.css` の共通ユーティリティを読み込み、アプリの配色を定義する。本人情報の YouTube 連携スイッチの寸法や「廃棄」ボタンの配色など、画面固有の指定はアプリ側の CSS や呼び出し側の `className` で行う。
 
-ホームの画面幅は [use-mobile-viewport.ts](../src/hooks/use-mobile-viewport.ts) で `matchMedia` の変更を購読する。サーバー側とブラウザの初期描画では画面幅を未確定とし、確定後に PC・モバイルに応じた一覧を取得する。管理画面の Sidebar は公式の `use-mobile.ts` を使う。
+ホームの画面幅は [use-mobile-viewport.ts](../hooks/use-mobile-viewport.ts) で `matchMedia` の変更を購読する。サーバー側とブラウザの初期描画では画面幅を未確定とし、確定後に PC・モバイルに応じた一覧を取得する。管理画面の Sidebar は公式の `use-mobile.ts` を使う。
 
 ### 4.2 認証・通信・セッション
 
@@ -158,7 +158,7 @@ Dialog、Popover、Select、メニューなどの操作とフォーカス管理�
 
 `/common/me` の応答からは `id` と `username` だけを読み、`roles` は空配列にする。`hasRole()` は用意されているが、現在の画面はロールによる出し分けを行わない。認可条件はバックエンド側で定める。
 
-根拠は [src/lib/api/axios.ts](../src/lib/api/axios.ts)、[src/stores/auth.ts](../src/stores/auth.ts)、[管理レイアウト](<../src/app/(admin)/layout.tsx>)、[src/lib/session.ts](../src/lib/session.ts) とする。
+根拠は [lib/api/axios.ts](../lib/api/axios.ts)、[stores/auth.ts](../stores/auth.ts)、[管理レイアウト](<../app/(admin)/layout.tsx>)、[lib/session.ts](../lib/session.ts) とする。
 
 ### 4.3 検索・歌詞・キャッシュ
 
@@ -190,7 +190,7 @@ TanStack Query の既定値は `staleTime: 30秒`、取得失敗時の再試行�
 
 賛美歌の追加・編集・削除後は `hymns` で始まるクエリを無効化する。歌詞編集後はその曲の `lyric`、楽譜登録後はその曲の `score-keys` も無効化する。検索条件の切り替え等で `keepPreviousData` が働く場合は前回の行を残し、取得中は薄く表示する。PC ホームの「前」「次」では、移動先の一覧を先に用意する。
 
-根拠は [src/lib/local-search.ts](../src/lib/local-search.ts)、[src/lib/lyrics.ts](../src/lib/lyrics.ts)、[src/lib/query-client.ts](../src/lib/query-client.ts)、[src/lib/score-keys.ts](../src/lib/score-keys.ts) とする。
+根拠は [lib/local-search.ts](../lib/local-search.ts)、[lib/lyrics.ts](../lib/lyrics.ts)、[lib/query-client.ts](../lib/query-client.ts)、[lib/score-keys.ts](../lib/score-keys.ts) とする。
 
 #### PC ホームのページ送り
 
@@ -202,7 +202,7 @@ TanStack Query の既定値は `staleTime: 30秒`、取得失敗時の再試行�
 6. 演出用の複製はフォーカス・読み上げ・操作の対象から外す。端末で動きを減らす設定が有効なら、演出を省いて一覧を切り替える。描画が止まった場合に備え、角の移動の終了予定から400ms後には移動を終える。
 7. 取得中・演出中に追加のページ送りを受け付けない。取得失敗を通知したら現在ページから再試行できる。検索・ロゴによるリセットや、PC 表示からの離脱があれば、待機中のページ送りを取り消し、その応答で後からページを動かさない。
 
-ページ送りの制御は [open-hymnal-home.tsx](../src/components/home/open-hymnal-home.tsx)、紙の折れ方・影・角の移動は [book-page-turn.tsx](../src/components/home/book-page-turn.tsx)、動きは `globals.css` の `.book-turn` 関連指定にある。
+ページ送りの制御は [open-hymnal-home.tsx](../components/home/open-hymnal-home.tsx)、紙の折れ方・影・角の移動は [book-page-turn.tsx](../components/home/book-page-turn.tsx)、動きは `globals.css` の `.book-turn` 関連指定にある。
 
 ### 4.4 賛美歌・楽譜の管理
 
@@ -217,7 +217,7 @@ TanStack Query の既定値は `staleTime: 30秒`、取得失敗時の再試行�
 - `score`、`chord`、`isOriginal`、`overwrite` を multipart で送り、タイムアウトを66秒とする。409 応答時は入力を保って上書きを確認し、「はい」で `overwrite=true` を再送する。「いいえ」・Esc は上書きせず登録モーダルに残る。
 - 管理一覧では、調が複数なら選択 UI を開く。0件・1件なら調を省略して取得する。PC・モバイルのホームでは楽譜が1件でも調を指定して取得する。楽譜が未登録の場合は五線譜を無効化する。取得は Blob とし、保存名は調指定時に `{id}({chord}).pdf`、省略時に `{id}.pdf` とする。Blob URL はクリックから1秒後に解放する。
 
-根拠は [管理一覧](<../src/app/(admin)/hymns/page.tsx>)、[hymn-form-modal.tsx](../src/components/hymn-form-modal.tsx)、[hymn-score-modal.tsx](../src/components/hymn-score-modal.tsx)、[src/lib/download.ts](../src/lib/download.ts) とする。
+根拠は [管理一覧](<../app/(admin)/hymns/page.tsx>)、[hymn-form-modal.tsx](../components/hymn-form-modal.tsx)、[hymn-score-modal.tsx](../components/hymn-score-modal.tsx)、[lib/download.ts](../lib/download.ts) とする。
 
 ### 4.5 聖書の章節と本人情報
 
@@ -231,7 +231,7 @@ TanStack Query の既定値は `staleTime: 30秒`、取得失敗時の再試行�
 - YouTube のスイッチを ON にすると連携ボタンを有効にする。連携開始時に未保存内容があれば破棄を確認し、承諾後に `/api/youtube/authorize-url` へ画面遷移する。承諾後にブラウザー標準の離脱確認を重ねない。連携済みで OFF にすると解除を要求し、失敗時は ON に戻す。
 - Google 同意画面からの戻りでは `youtube` クエリの `connected`・`error`・`invalid_state`・`unauthorized` に応じて通知し、`/personal` に置き換えてクエリを除去する。
 
-根拠は [聖書章節入力](<../src/app/(admin)/books/add/page.tsx>)、[red-letter-editor.tsx](../src/components/red-letter-editor.tsx)、[本人情報](<../src/app/(admin)/personal/page.tsx>) とする。
+根拠は [聖書章節入力](<../app/(admin)/books/add/page.tsx>)、[red-letter-editor.tsx](../components/red-letter-editor.tsx)、[本人情報](<../app/(admin)/personal/page.tsx>) とする。
 
 ### 4.6 プレイリスト
 
@@ -243,7 +243,7 @@ TanStack Query の既定値は `staleTime: 30秒`、取得失敗時の再試行�
 
 作成は画面をまたいで同時に1件までとする。画面移動・ログアウトを承諾すると進捗確認を停止し、`POST /youtube/cancel-playlist` で中止を要求する。受付前に承諾した場合は ID 取得直後に中止する。離脱確認中に完了・失敗した場合は回答を待ち、中止後はその通知を出さない。再読み込み・タブを閉じる場合はブラウザー標準の確認を出し、実際に離れる際に ID が判明していれば `keepalive` で中止を頼む。
 
-根拠は [src/hooks/use-playlist-creation.ts](../src/hooks/use-playlist-creation.ts) と [src/lib/youtube.ts](../src/lib/youtube.ts) とする。
+根拠は [hooks/use-playlist-creation.ts](../hooks/use-playlist-creation.ts) と [lib/youtube.ts](../lib/youtube.ts) とする。
 
 ### 4.7 未保存確認・通知・エラー
 
@@ -261,7 +261,7 @@ TanStack Query の既定値は `staleTime: 30秒`、取得失敗時の再試行�
 
 共通の `extractErrorMessage()` は、応答本文または `message` に空白でない文字列があれば前後の空白を除いて表示し、それ以外は画面ごとの既定文言を返す。ホーム・管理一覧の取得失敗、プレイリストの失敗理由、楽譜取得時の Blob 内の JSON にも共通処理を適用する。Blob の平文は短いテキストだけを表示し、HTML と長文は既定文言に置き換える。
 
-描画中の想定外の例外は `src/app/error.tsx` で案内し、`reset()` による再描画またはホームへの移動を用意する。404 は `src/app/not-found.tsx` で案内する。
+描画中の想定外の例外は `app/error.tsx` で案内し、`reset()` による再描画またはホームへの移動を用意する。404 は `app/not-found.tsx` で案内する。
 
 ### 4.8 API インターフェース一覧
 
@@ -313,7 +313,7 @@ TanStack Query の既定値は `staleTime: 30秒`、取得失敗時の再試行�
 
 [ESLint の設定](../eslint.config.mjs) では、公式部品をそのまま管理するため、`use-mobile.ts` と `carousel.tsx` の `react-hooks/set-state-in-effect`、`sidebar.tsx` の `react-hooks/purity` にファイル単位の例外を設ける。前者は Effect 内の初期値の設定、後者は読み込み表示の幅を決める乱数が対象となった箇所である。アプリ側には両方のルールを適用する。公式部品を再生成したときは、差分と例外の要否を確認してから Lint・型検査・E2E を実行する。
 
-ユニットテストは [jest.config.mjs](../jest.config.mjs) の `next/jest` 設定で `src/**/*.test.ts` を実行する。既定は Node 環境とし、DOM が必要なファイルでは `@jest-environment jsdom` を指定する。検索の振り分けと順位、歌詞照合、調号、ページ番号、名称サイズ、必須チェック、Base64、Blob 保存・エラー、CSRF 再送・401、プレイリスト進捗・タイムアウト等を確認する。
+ユニットテストは [jest.config.mjs](../jest.config.mjs) の `next/jest` 設定で `**/*.test.ts` を実行する。既定は Node 環境とし、DOM が必要なファイルでは `@jest-environment jsdom` を指定する。検索の振り分けと順位、歌詞照合、調号、ページ番号、名称サイズ、必須チェック、Base64、Blob 保存・エラー、CSRF 再送・401、プレイリスト進捗・タイムアウト等を確認する。
 
 E2E は [e2e/mock-api.ts](../e2e/mock-api.ts) が `/api/**` の応答を差し替え、実バックエンドを起動しない。ホームでは767pxと768pxでの表示切り替え、モバイルのカルーセル操作、PC の前後のページ送り（紙の表がめくる前のページ、裏が移動先の目次であること）、右ページの曲名に番号を付けないこと・「YouTubeで聴く」が曲名の長さによらず右上にあること・調ボタンがオリジナルキーも含めて同じ大きさであること、五線譜がオリジナルキーを選んでも他の調と同じ大きさであること（幅1440pxと800px）、取得待ち・失敗時の表示、動きを減らす設定の適用を確認する。管理画面ではログイン、未認証時の遷移、一覧のページ送り・表示件数変更・削除、調を選んでの楽譜ダウンロード、編集モーダル、破棄・ログアウト確認、ランダム選択、検索条件によるプレイリスト要求等を確認する。ログアウト確認は上部バーとサイドバーの両方から検証する。聖書本文の改行・赤字と保存時の制御、重複確認が遅れて届いた場合の扱い、本人情報の離脱確認、プレイリストの中止も検証する。追加で、モバイル詳細のスワイプと調指定ダウンロード、PC 幅の制限、ログイン失敗時の待機、ログイン入力欄のフォーカス表示と自動入力用の指定・ラベルと入力欄の位置、401 のときだけ入力欄を赤枠にすること、一覧取得の再試行と表示を検証する。実際の OAuth・YouTube 接続は検証範囲外とする。
 

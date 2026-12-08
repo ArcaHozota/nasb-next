@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/score-key-popover.tsx
+// components/score-key-popover.tsx
 // 賛美歌一覧の楽譜アイコンから「調を選ぶふきだし」を出す。
 // 楽譜が1件(以下)ならそのままダウンロード、複数あるときはアイコンの横にふきだしを出し、
 // 調を選んでダウンロードする。オリジナルキーは「Ab*」のように星を付ける。

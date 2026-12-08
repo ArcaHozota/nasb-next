@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/(admin)/personal/page.tsx
+// app/(admin)/personal/page.tsx
 // 旧 views/StudentEdition.vue を移植
 //
 // 【YouTube連携について】

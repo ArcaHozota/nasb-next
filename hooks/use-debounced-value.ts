@@ -1,6 +1,6 @@
 "use client";
 
-// src/hooks/use-debounced-value.ts
+// hooks/use-debounced-value.ts
 // 値が delayMs のあいだ変わらなかったら、その値を返す(入力のたびにAPIを叩かないため)。
 import { useEffect, useState } from "react";
 

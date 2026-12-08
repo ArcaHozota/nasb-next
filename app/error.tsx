@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/error.tsx
+// app/error.tsx
 // 画面の描画中に起きた想定外のエラーを受け止める(ルート全体で共通)。
 import { useEffect } from "react";
 import Link from "next/link";

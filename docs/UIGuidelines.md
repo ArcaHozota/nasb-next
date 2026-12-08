@@ -8,7 +8,7 @@
 
 ## 2. 基本方針
 
-- **shadcn/ui の公式部品は `base-nova` の CLI 生成コードをそのまま使い、生成ファイルの直接編集を禁止する。** `src/components/ui/` 配下と `src/hooks/use-mobile.ts` などの付属ファイルも対象とする。追加・更新は CLI で生成・再生成する。
+- **shadcn/ui の公式部品は `base-nova` の CLI 生成コードをそのまま使い、生成ファイルの直接編集を禁止する。** `components/ui/` 配下と `hooks/use-mobile.ts` などの付属ファイルも対象とする。追加・更新は CLI で生成・再生成する。
 - Dialog・Popover・Select・Sidebar などで使うプリミティブの操作とフォーカス管理は Base UI、カルーセルは Embla が担う。画面固有の見た目は呼び出し側の props・`className` やアプリ側の CSS で指定する。
 - 主な操作は `primary`、危険な操作は `destructive`、補助操作は `outline`・`ghost` を使う。Vue 版の `secondary`（青）・`success`（緑）等の役割は持ち込まない。
 - アイコンは `lucide-react` を使用する。エルサレム十字、五線譜、ト音記号・調号は専用の SVG 部品を使う。
@@ -16,11 +16,11 @@
 - PC とモバイルの境目は幅768pxとする（Tailwind の `md`）。ホームの表示切り替えとログイン・管理画面に入るときの判定には同じフックを使う。管理画面のサイドバーは公式部品に付属するフックを使う。
 - 文字だけで分からないアイコン操作には `aria-label` と Tooltip・Hint を付ける。処理中は Spinner・Skeleton 等で状態を示す。
 
-主な定義は [globals.css](../src/app/globals.css)、[公式 Button](../src/components/ui/button.tsx)、[ホームの画面幅判定](../src/hooks/use-mobile-viewport.ts)、[Sidebar の画面幅判定](../src/hooks/use-mobile.ts) にある。
+主な定義は [globals.css](../app/globals.css)、[公式 Button](../components/ui/button.tsx)、[ホームの画面幅判定](../hooks/use-mobile-viewport.ts)、[Sidebar の画面幅判定](../hooks/use-mobile.ts) にある。
 
 ## 3. 配色
 
-### 3.1 デザイントークン（`src/app/globals.css`）
+### 3.1 デザイントークン（`app/globals.css`）
 
 | 名前                                 | 色                    | 主な用途                                     |
 | ------------------------------------ | --------------------- | -------------------------------------------- |
@@ -90,7 +90,7 @@ PC の記号と管理一覧の文言は検索時に表示する。モバイル�
 | 賛美歌フォーム・楽譜登録・本人情報         | `.noto-sans`                                      |
 | 確認ダイアログ、管理一覧本文、赤字エディタ | `.noto-serif`                                     |
 
-Noto 系は [src/app/fonts.ts](../src/app/fonts.ts) で Fontsource の CSS を全体に読み込む。Noto Serif JP・KR は400・600・700、Noto Sans JP は400・500・700を使う。文字範囲ごとのファイルを自前配信し、`font-display: swap` とする。Niconne は Latin 400 の WOFF2 を `next/font/local` で読み込み、CSS 変数 `--font-niconne` を `<html>` に付ける。
+Noto 系は [app/fonts.ts](../app/fonts.ts) で Fontsource の CSS を全体に読み込む。Noto Serif JP・KR は400・600・700、Noto Sans JP は400・500・700を使う。文字範囲ごとのファイルを自前配信し、`font-display: swap` とする。Niconne は Latin 400 の WOFF2 を `next/font/local` で読み込み、CSS 変数 `--font-niconne` を `<html>` に付ける。
 
 `body` に Noto Sans JP を一律適用する指定はないため、画面や部品で上記クラスを使う。ログイン画面は Noto Sans JP を使い、ボタンの800と見出しの900を画面から読み込む。
 
@@ -98,7 +98,7 @@ Noto 系は [src/app/fonts.ts](../src/app/fonts.ts) で Fontsource の CSS を�
 
 ### 5.1 ロゴ
 
-エルサレム十字は [jerusalem-cross.tsx](../src/components/jerusalem-cross.tsx) を使用する。ホームでは十字と文字を1つのボタンにまとめて検索をリセットし、管理サイドバーではメインメニューへ移動する。
+エルサレム十字は [jerusalem-cross.tsx](../components/jerusalem-cross.tsx) を使用する。ホームでは十字と文字を1つのボタンにまとめて検索をリセットし、管理サイドバーではメインメニューへ移動する。
 
 | 場所                         | 大きさ・色                                                                                                                                                                                         |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -135,7 +135,7 @@ Noto 系は [src/app/fonts.ts](../src/app/fonts.ts) で Fontsource の CSS を�
 - ページ送りは「← 前」「次 →」のボタン（クリック・キーボード）だけで行い、上の角から一定の速さで最後までめくる（約1000ms）。「次」は右から左、「前」は左から右。ページの角にマウスを乗せたときの折り返しや、角のクリック・ドラッグでのページ送りは設けない。
 - 動きを減らす設定では演出を省いてページを切り替える。
 
-根拠は [open-hymnal-home.tsx](../src/components/home/open-hymnal-home.tsx)、[book-page-turn.tsx](../src/components/home/book-page-turn.tsx)、[key-staff.tsx](../src/components/home/key-staff.tsx)、`globals.css` の `.open-hymnal`・`.book`・`.book-turn` 関連指定とする。
+根拠は [open-hymnal-home.tsx](../components/home/open-hymnal-home.tsx)、[book-page-turn.tsx](../components/home/book-page-turn.tsx)、[key-staff.tsx](../components/home/key-staff.tsx)、`globals.css` の `.open-hymnal`・`.book`・`.book-turn` 関連指定とする。
 
 ### 6.2 モバイル（幅768px未満）
 
@@ -147,7 +147,7 @@ Noto 系は [src/app/fonts.ts](../src/app/fonts.ts) で Fontsource の CSS を�
 - 現在位置を「n / 全件数」で表示し、先読み中の近くのカードには Skeleton を置く。末尾に Luke 21:33 の聖句を表示する。
 - 曲の詳細は画面下から出る Sheet とし、高さ85svh・上部角丸18pxとする。上部に取っ手、曲の位置と前後の曲・閉じるボタンを置く。スクロール領域に曲名、韓国語名、調の選択、ダウンロード用の五線譜、歌詞を表示する。歌詞本文は16px・行高1.9、一致箇所は黄色 `rgba(255, 236, 140, 0.92)` で強調する。
 
-根拠は [ホーム](../src/app/home/page.tsx)、[LyricViewer.tsx](../src/components/LyricViewer.tsx)、[ScoreKeyDialog.tsx](../src/components/ScoreKeyDialog.tsx) とする。
+根拠は [ホーム](../app/home/page.tsx)、[LyricViewer.tsx](../components/LyricViewer.tsx)、[ScoreKeyDialog.tsx](../components/ScoreKeyDialog.tsx) とする。
 
 ## 7. 管理画面
 
@@ -165,7 +165,7 @@ Noto 系は [src/app/fonts.ts](../src/app/fonts.ts) で Fontsource の CSS を�
 - 上部バーは高さ48px。左にサイドバー開閉、右に白い検索欄とログアウトアイコンを置く。検索欄は幅176px、`sm` 以上では240px。
 - 画面全体を `100svh` に固定し、右側の本文領域を内部スクロールする。本文のスクロールバーは非表示にする。
 
-根拠は [管理レイアウト](<../src/app/(admin)/layout.tsx>) と [ui/sidebar.tsx](../src/components/ui/sidebar.tsx) とする。
+根拠は [管理レイアウト](<../app/(admin)/layout.tsx>) と [ui/sidebar.tsx](../components/ui/sidebar.tsx) とする。
 
 ### 7.2 賛美歌一覧
 
@@ -207,11 +207,11 @@ Noto 系は [src/app/fonts.ts](../src/app/fonts.ts) で Fontsource の CSS を�
 
 ### 8.1 トースト
 
-[feedback-host.tsx](../src/components/feedback-host.tsx) で Sonner を画面下中央に置き、通常3秒で閉じる。背景は `border`（`#e5e7eb`）、文字色は `primary`（`#800020`）とする。文字は Noto Serif JP の太字（700）、14pxで中央に揃える。枠なし、小さい角丸、左右16px・上下12pxの余白と影を付ける。
+[feedback-host.tsx](../components/feedback-host.tsx) で Sonner を画面下中央に置き、通常3秒で閉じる。背景は `border`（`#e5e7eb`）、文字色は `primary`（`#800020`）とする。文字は Noto Serif JP の太字（700）、14pxで中央に揃える。枠なし、小さい角丸、左右16px・上下12pxの余白と影を付ける。
 
 ### 8.2 確認ダイアログ
 
-[confirm-dialog.tsx](../src/components/confirm-dialog.tsx) の AlertDialog を共通で使用する。書体は `.noto-serif` とし、タイトルとボタンは太字（700）、メッセージはセミボールド（600）で表示する。操作ボタンは shadcn/ui Nova 標準のフッターに配置する。狭い画面ではタイトルとメッセージを中央に揃え、ボタンを縦に並べる。`sm` 以上ではタイトルとメッセージを左に揃え、ボタンを右寄せで横に並べる。
+[confirm-dialog.tsx](../components/confirm-dialog.tsx) の AlertDialog を共通で使用する。書体は `.noto-serif` とし、タイトルとボタンは太字（700）、メッセージはセミボールド（600）で表示する。操作ボタンは shadcn/ui Nova 標準のフッターに配置する。狭い画面ではタイトルとメッセージを中央に揃え、ボタンを縦に並べる。`sm` 以上ではタイトルとメッセージを左に揃え、ボタンを右寄せで横に並べる。
 
 | 場面                                         | タイトル     | ボタン       |
 | -------------------------------------------- | ------------ | ------------ |
@@ -223,7 +223,7 @@ Esc は否定として扱い、外側のクリックで承諾しない。Dialog 
 
 ## 9. ログイン
 
-[ログイン画面](../src/app/login/page.tsx)は背景画像の上に青灰色のスモークガラスカードを置く。入力欄とログインボタンはカード幅の62%とし、中央に揃える。
+[ログイン画面](../app/login/page.tsx)は背景画像の上に青灰色のスモークガラスカードを置く。入力欄とログインボタンはカード幅の62%とし、中央に揃える。
 
 | 用途   | 指定                                                                                                                                                                                                                    |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

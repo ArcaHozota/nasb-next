@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/home/book-page-turn.tsx
+// components/home/book-page-turn.tsx
 // PC版ホームの「前」「次」で紙をめくる演出。StPageFlip の「soft」ページと同じ動き:
 //   - 紙の角を動かし、角の元の位置と今の位置の垂直二等分線で紙を折る。
 //     折れた部分は折り目で裏返り、紙の裏(めくった先のページ)が見える。持ち上がった所には下の紙が見える。

@@ -1,4 +1,4 @@
-// src/app/not-found.tsx
+// app/not-found.tsx
 // 存在しないURLに来たときの画面(ルート全体で共通)。
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";

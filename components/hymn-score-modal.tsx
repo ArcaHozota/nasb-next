@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/hymn-score-modal.tsx
+// components/hymn-score-modal.tsx
 // 旧 components/HymnScoreModal.vue を移植。HymnList から表示するモーダル(ルーティングは行わない)。
 // Portal・Esc キー・背景クリックの処理は Base UI の Dialog に任せる。
 // 構成: 見出し(楽譜アップロード + 曲名) / 調 / ファイル / オリジナルキー / 閉じる・アップロード

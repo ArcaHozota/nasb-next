@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/home/open-hymnal-home.tsx
+// components/home/open-hymnal-home.tsx
 // PC版ホーム画面「開いた讃美歌集」。
 //   左ページ: 讃美歌集の目次(番号・点線・◆の数で一致度)。1ページ10曲。
 //   右ページ: 左で選んだ曲。調を選ぶと五線譜の調号が変わり、五線譜を押すとその調の楽譜をダウンロード。

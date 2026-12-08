@@ -5,10 +5,11 @@ const createJestConfig = nextJest({ dir: "./" });
 /** @type {import("jest").Config} */
 const config = {
   testEnvironment: "node",
-  roots: ["<rootDir>/src"],
   testMatch: ["**/*.test.ts"],
+  // E2E(e2e/*.spec.ts)は Playwright が実行する
+  testPathIgnorePatterns: ["/node_modules/", "/.next/", "/e2e/"],
   moduleNameMapper: {
-    "^@/(.*)$": "<rootDir>/src/$1",
+    "^@/(.*)$": "<rootDir>/$1",
   },
   restoreMocks: true,
 };

@@ -1,4 +1,4 @@
-// src/lib/local-search.ts
+// lib/local-search.ts
 // ホーム画面の「画面側検索」: 日本語・英語の入力を、ブラウザの中で曲名と歌詞に照らして並べ替える。
 //
 // 振り分け(shouldSearchOnServer):

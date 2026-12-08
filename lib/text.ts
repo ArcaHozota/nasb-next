@@ -1,4 +1,4 @@
-// src/lib/text.ts
+// lib/text.ts
 import { EMPTY_STRING } from "@/lib/constants";
 
 /**

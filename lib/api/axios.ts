@@ -1,4 +1,4 @@
-// src/lib/api/axios.ts
+// lib/api/axios.ts
 import axios, { type InternalAxiosRequestConfig } from "axios";
 import { useCsrfStore } from "@/stores/csrf";
 import { useAuthStore } from "@/stores/auth";

@@ -1,4 +1,4 @@
-// src/lib/lyrics.ts
+// lib/lyrics.ts
 // ホーム画面の「歌詞の照合」用: 検索キーワードの分解・歌詞の取得・一致箇所の分割。
 import type { QueryClient } from "@tanstack/react-query";
 import api from "@/lib/api/axios";

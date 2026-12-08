@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/hymn-form-modal.tsx
+// components/hymn-form-modal.tsx
 // 旧 HymnFormView(追加・編集の画面)をモーダル化したもの。
 // 賛美歌一覧(app/(admin)/hymns/page.tsx)から開く。ルーティングやURLパラメータは使わず、
 // 一覧側の状態(pageSize 等)を props で受け取る。

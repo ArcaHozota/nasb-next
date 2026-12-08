@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/(admin)/error/page.tsx
+// app/(admin)/error/page.tsx
 // 旧 views/ErrorPage.vue を移植
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";

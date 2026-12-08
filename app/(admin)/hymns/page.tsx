@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/(admin)/hymns/page.tsx
+// app/(admin)/hymns/page.tsx
 // 旧 views/HymnList.vue を移植
 import { useState } from "react";
 import {

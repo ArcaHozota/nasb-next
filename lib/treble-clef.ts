@@ -1,4 +1,4 @@
-// src/lib/treble-clef.ts
+// lib/treble-clef.ts
 // ト音記号(U+1D11E)の輪郭。文字(𝄞)で描くと OS・フォントによって大きさや位置が変わるため、
 // 図形(SVG のパス)として持つ。
 //

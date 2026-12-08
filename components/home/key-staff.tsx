@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/home/key-staff.tsx
+// components/home/key-staff.tsx
 // 選んだ長調の調号を描いたト音記号の五線譜。押すとその調の楽譜をダウンロードする。
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";

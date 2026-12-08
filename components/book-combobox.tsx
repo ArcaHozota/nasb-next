@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/book-combobox.tsx
+// components/book-combobox.tsx
 // 検索付きの書セレクト(shadcn/ui の Combobox パターン = Popover + Command)。
 // 聖書66巻をスクロールせず、「ヨハネ」「創」など名前の一部を打ち込んで絞り込める。
 // cmdk は日本語IMEの変換中(isComposing)のEnterを無視するため、変換確定で誤選択しない。

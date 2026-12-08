@@ -1,4 +1,4 @@
-// src/lib/pagination.ts
+// lib/pagination.ts
 // ページャー(shadcn/ui の Pagination)に並べるページ番号の列を作る共通ヘルパー。
 // 賛美歌一覧(siblingCount=1)とホーム(siblingCount=2、旧 MUI Pagination 相当)で共用する。
 

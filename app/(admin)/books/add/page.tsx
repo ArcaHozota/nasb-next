@@ -1,6 +1,6 @@
 "use client";
 
-// src/app/(admin)/books/add/page.tsx
+// app/(admin)/books/add/page.tsx
 // 旧 views/BookAddition.vue を移植
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
