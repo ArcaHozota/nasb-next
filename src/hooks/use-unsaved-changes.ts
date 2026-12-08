@@ -6,7 +6,7 @@
 // 画面内のリンク(サイドバー等)は beforeunload が動かないため、(admin)/layout.tsx が
 // useUnsavedGuard の dirty を見て自前の確認ダイアログを出す。
 import { useEffect } from "react";
-import { useUnsavedGuard } from "@/stores/unsavedGuard";
+import { useUnsavedGuard } from "@/stores/unsaved-guard";
 
 export function useUnsavedChanges(isDirty: boolean) {
   useEffect(() => {

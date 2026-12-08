@@ -1,4 +1,4 @@
-// src/components/JerusalemCross.tsx
+// src/components/jerusalem-cross.tsx
 // エルサレム十字のロゴ。形は /assets/jerusalem-cross.svg と同じ(腕の先が T 字形の本来のエルサレム十字)。
 // ファイルの方は色が #800020 に固定されているため、画面ではこの部品を使う。
 // 色は文字色(currentColor)に従うので、背景に合わせて text-* で変えられる

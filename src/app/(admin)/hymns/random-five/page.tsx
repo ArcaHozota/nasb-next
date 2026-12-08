@@ -20,14 +20,14 @@ import {
   hymnKeys,
   type HymnSummary,
   type RandomPath,
-} from "@/api/hymns";
+} from "@/lib/api/hymns";
 import { usePlaylistCreation } from "@/hooks/use-playlist-creation";
 import { useFeedbackStore } from "@/stores/feedback";
-import PageBackground from "@/components/PageBackground";
+import PageBackground from "@/components/page-background";
 import { EMPTY_STRING, extractErrorMessage } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import Hint from "@/components/Hint";
+import Hint from "@/components/hint";
 import {
   Empty,
   EmptyDescription,

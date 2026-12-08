@@ -8,10 +8,10 @@ import {
 } from "@jest/globals";
 import type { PlaylistStatus } from "./youtube";
 
-type Api = typeof import("@/api/axios").default;
+type Api = typeof import("@/lib/api/axios").default;
 const post = jest.fn<Api["post"]>();
 const get = jest.fn<Api["get"]>();
-jest.doMock("@/api/axios", () => ({
+jest.doMock("@/lib/api/axios", () => ({
   __esModule: true,
   default: { post, get },
 }));

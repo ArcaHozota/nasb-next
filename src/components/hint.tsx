@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/Hint.tsx
+// src/components/hint.tsx
 // shadcn/ui の Tooltip を1行で付けるための薄いラッパー(旧 title 属性の置き換え)。
 //   <Hint label="プレイリスト作成"><Button …/></Hint>
 // 子要素は ref を受け取れる要素(Button / Switch / 素の要素)であること。

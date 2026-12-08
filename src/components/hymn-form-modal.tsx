@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/HymnFormModal.tsx
+// src/components/hymn-form-modal.tsx
 // 旧 HymnFormView(追加・編集の画面)をモーダル化したもの。
 // 賛美歌一覧(app/(admin)/hymns/page.tsx)から開く。ルーティングやURLパラメータは使わず、
 // 一覧側の状態(pageSize 等)を props で受け取る。
@@ -8,8 +8,8 @@ import { useEffect, useState } from "react";
 import { Check, Plus, RotateCcw, Undo2, X } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useDuplicateCheck } from "@/hooks/use-duplicate-check";
-import api from "@/api/axios";
-import { fetchHymnDetail, hymnKeys, invalidateHymns } from "@/api/hymns";
+import api from "@/lib/api/axios";
+import { fetchHymnDetail, hymnKeys, invalidateHymns } from "@/lib/api/hymns";
 import { invalidateLyric } from "@/lib/lyrics";
 import { Input } from "@/components/ui/input";
 import {
@@ -27,7 +27,7 @@ import { EMPTY_STRING, extractErrorMessage } from "@/lib/constants";
 import { required } from "@/lib/form";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import ConfirmDialog from "@/components/ConfirmDialog";
+import ConfirmDialog from "@/components/confirm-dialog";
 import {
   Dialog,
   DialogContent,

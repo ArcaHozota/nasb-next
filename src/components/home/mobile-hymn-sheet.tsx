@@ -3,7 +3,7 @@
 import { useRef, type TouchEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, SquarePlay, X } from "lucide-react";
-import type { HymnSummary } from "@/api/hymns";
+import type { HymnSummary } from "@/lib/api/hymns";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Sheet,
@@ -15,11 +15,11 @@ import {
 } from "@/components/ui/sheet";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Spinner } from "@/components/ui/spinner";
-import KeyStaff from "@/components/home/KeyStaff";
-import Highlighted from "@/components/Highlighted";
+import KeyStaff from "@/components/home/key-staff";
+import Highlighted from "@/components/highlighted";
 import { useHymnScore } from "@/hooks/use-hymn-score";
 import { downloadScoreOrToast } from "@/lib/download";
-import { keyLabel } from "@/lib/keySignature";
+import { keyLabel } from "@/lib/key-signature";
 import { countHits, lyricQueryOptions } from "@/lib/lyrics";
 import { extractErrorMessage } from "@/lib/constants";
 import { cn } from "@/lib/utils";

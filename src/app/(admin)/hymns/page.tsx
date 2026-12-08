@@ -20,27 +20,27 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import api from "@/api/axios";
+import api from "@/lib/api/axios";
 import {
   fetchHymnPage,
   hymnKeys,
   invalidateHymns,
   type HymnSummary,
-} from "@/api/hymns";
+} from "@/lib/api/hymns";
 import { usePlaylistCreation } from "@/hooks/use-playlist-creation";
 import { useFeedbackStore } from "@/stores/feedback";
 import { EMPTY_STRING, extractErrorMessage } from "@/lib/constants";
-import PageBackground from "@/components/PageBackground";
-import HymnScoreModal from "@/components/HymnScoreModal";
-import HymnFormModal from "@/components/HymnFormModal";
+import PageBackground from "@/components/page-background";
+import HymnScoreModal from "@/components/hymn-score-modal";
+import HymnFormModal from "@/components/hymn-form-modal";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import Hint from "@/components/Hint";
-import ClampText from "@/components/ClampText";
-import ScoreKeyPopover from "@/components/ScoreKeyPopover";
+import Hint from "@/components/hint";
+import ClampText from "@/components/clamp-text";
+import ScoreKeyPopover from "@/components/score-key-popover";
 import {
   InputGroup,
   InputGroupAddon,
@@ -71,7 +71,7 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { getPageItems } from "@/lib/pagination";
-import { fetchScoreKeysOrToast, invalidateScoreKeys } from "@/lib/scoreKeys";
+import { fetchScoreKeysOrToast, invalidateScoreKeys } from "@/lib/score-keys";
 import { downloadScoreOrToast } from "@/lib/download";
 import { hymnNameSizeClass } from "@/lib/text";
 

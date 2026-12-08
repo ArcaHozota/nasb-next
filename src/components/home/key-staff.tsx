@@ -1,13 +1,13 @@
 "use client";
 
-// src/components/home/KeyStaff.tsx
+// src/components/home/key-staff.tsx
 // 選んだ長調の調号を描いたト音記号の五線譜。押すとその調の楽譜をダウンロードする。
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { accidentalSteps, keySignature } from "@/lib/keySignature";
+import { accidentalSteps, keySignature } from "@/lib/key-signature";
 import { cn } from "@/lib/utils";
-import { TREBLE_CLEF_G_LINE, TREBLE_CLEF_PATH } from "@/lib/trebleClef";
+import { TREBLE_CLEF_G_LINE, TREBLE_CLEF_PATH } from "@/lib/treble-clef";
 import type { ScoreStaffState } from "@/hooks/use-hymn-score";
 
 // 五線の位置(viewBox 上の y)。線の間隔 8、段(線と間)の間隔 4

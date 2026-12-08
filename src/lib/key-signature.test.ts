@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
-import { accidentalSteps, keyLabel, keySignature } from "./keySignature";
+import { accidentalSteps, keyLabel, keySignature } from "./key-signature";
 
 describe("keyLabel", () => {
   it("末尾の b を ♭ にする", () => {

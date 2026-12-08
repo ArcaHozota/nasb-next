@@ -1,16 +1,16 @@
 "use client";
 
-// src/components/HymnScoreModal.tsx
+// src/components/hymn-score-modal.tsx
 // 旧 components/HymnScoreModal.vue を移植。HymnList から表示するモーダル(ルーティングは行わない)。
 // Portal・Esc キー・背景クリックの処理は Base UI の Dialog に任せる。
 // 構成: 見出し(楽譜アップロード + 曲名) / 調 / ファイル / オリジナルキー / 閉じる・アップロード
 import { useRef, useState } from "react";
 import axios from "axios";
 import { Upload, X } from "lucide-react";
-import api from "@/api/axios";
+import api from "@/lib/api/axios";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import ConfirmDialog from "@/components/ConfirmDialog";
+import ConfirmDialog from "@/components/confirm-dialog";
 import {
   Dialog,
   DialogContent,
@@ -31,7 +31,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Switch } from "@/components/ui/switch";
 import { useFeedbackStore } from "@/stores/feedback";
 import { EMPTY_STRING, extractErrorMessage } from "@/lib/constants";
-import { keyLabel, MAJOR_KEYS } from "@/lib/keySignature";
+import { keyLabel, MAJOR_KEYS } from "@/lib/key-signature";
 
 /** バックエンドの上限(現行 struts.multipart.maxSize と同じ 30MB) */
 const MAX_FILE_BYTES = 30 * 1024 * 1024;

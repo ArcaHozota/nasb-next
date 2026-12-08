@@ -4,7 +4,7 @@ import {
   searchLocal,
   shouldSearchOnServer,
   type SearchIndex,
-} from "./localSearch";
+} from "./local-search";
 
 // Snowflake ID(19桁)。Number にすると末尾が丸まるので、文字列のまま返ることも確かめる
 const SNOWFLAKE_ID = "1234567890123456789";

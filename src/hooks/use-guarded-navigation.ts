@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { confirmLeave, needsLeaveConfirm } from "@/lib/confirmLeave";
+import { confirmLeave, needsLeaveConfirm } from "@/lib/confirm-leave";
 
 export function useGuardedNavigation() {
   const pathname = usePathname();

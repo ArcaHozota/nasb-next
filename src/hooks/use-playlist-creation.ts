@@ -6,8 +6,8 @@
 //  - 完了したら「YouTubeへ移動しますか」を確認する
 //  - 409(未連携・再認証が必要)なら、個人設定へ移動するか確認する
 //  - それ以外のエラーはトーストに出す
-import { startPlaylist, usePlaylistJob } from "@/stores/playlistJob";
-import { waitForLeaveDecision } from "@/lib/confirmLeave";
+import { startPlaylist, usePlaylistJob } from "@/stores/playlist-job";
+import { waitForLeaveDecision } from "@/lib/confirm-leave";
 import { useGuardedNavigation } from "@/hooks/use-guarded-navigation";
 import {
   createPlaylistAndWait,

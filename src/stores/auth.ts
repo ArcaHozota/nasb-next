@@ -1,7 +1,7 @@
 // src/stores/auth.ts
 import { create } from "zustand";
 import axios from "axios";
-import api from "@/api/axios";
+import api from "@/lib/api/axios";
 import { EMPTY_STRING } from "@/lib/constants";
 import { useCsrfStore } from "@/stores/csrf";
 import { REDIRECT_MESSAGE_KEY } from "@/lib/session";

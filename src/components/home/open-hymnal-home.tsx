@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/home/OpenHymnalHome.tsx
+// src/components/home/open-hymnal-home.tsx
 // PC版ホーム画面「開いた讃美歌集」。
 //   左ページ: 讃美歌集の目次(番号・点線・◆の数で一致度)。1ページ10曲。
 //   右ページ: 左で選んだ曲。調を選ぶと五線譜の調号が変わり、五線譜を押すとその調の楽譜をダウンロード。
@@ -15,8 +15,8 @@ import {
 } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, LogIn, Search, SquarePlay } from "lucide-react";
-import Highlighted from "@/components/Highlighted";
-import JerusalemCross from "@/components/JerusalemCross";
+import Highlighted from "@/components/highlighted";
+import JerusalemCross from "@/components/jerusalem-cross";
 import {
   animateCorner,
   captureTurnPages,
@@ -24,8 +24,8 @@ import {
   livePages,
   SoftPage,
   type Direction,
-} from "@/components/home/BookPageTurn";
-import KeyStaff from "@/components/home/KeyStaff";
+} from "@/components/home/book-page-turn";
+import KeyStaff from "@/components/home/key-staff";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -40,12 +40,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Spinner } from "@/components/ui/spinner";
 import { extractErrorMessage } from "@/lib/constants";
-import { keyLabel } from "@/lib/keySignature";
+import { keyLabel } from "@/lib/key-signature";
 import { countHits, lyricQueryOptions } from "@/lib/lyrics";
 import { useHymnScore } from "@/hooks/use-hymn-score";
 import { cn } from "@/lib/utils";
 import { useFeedbackStore } from "@/stores/feedback";
-import type { HymnSummary } from "@/api/hymns";
+import type { HymnSummary } from "@/lib/api/hymns";
 
 type BookHymn = HymnSummary;
 

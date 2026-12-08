@@ -8,7 +8,7 @@ import {
   renderSegments,
   setCaretOffset,
   segmentsToRaw,
-} from "./redLetter";
+} from "./red-letter";
 
 describe("「{{...}}」記法 ⇔ 区間", () => {
   it("赤字の区間に分け、元の文字列に戻せる", () => {

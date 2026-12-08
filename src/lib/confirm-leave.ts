@@ -1,6 +1,6 @@
 import { useFeedbackStore } from "@/stores/feedback";
-import { confirmCancelPlaylist, usePlaylistJob } from "@/stores/playlistJob";
-import { useUnsavedGuard } from "@/stores/unsavedGuard";
+import { confirmCancelPlaylist, usePlaylistJob } from "@/stores/playlist-job";
+import { useUnsavedGuard } from "@/stores/unsaved-guard";
 
 let decision: Promise<boolean> | undefined;
 

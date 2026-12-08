@@ -1,6 +1,6 @@
 "use client";
 
-// src/components/RedLetterEditor.tsx
+// src/components/red-letter-editor.tsx
 // 旧 components/RedLetterEditor.vue を移植。
 // contentEditableな<div>に対してDOM操作で「{{...}}」記法⇔赤字spanを相互変換する。
 import {
@@ -20,7 +20,7 @@ import {
   getCaretOffset,
   setCaretOffset,
   findRedLetterAncestor,
-} from "@/lib/redLetter";
+} from "@/lib/red-letter";
 
 export type RedLetterEditorHandle = {
   wrapSelection: () => void;

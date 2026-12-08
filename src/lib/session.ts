@@ -2,7 +2,7 @@
 // ユーザー操作によらないログアウト(別端末ログイン・セッション切れなど)の共通処理。
 // フルリロードで React Query / Zustand 等のクライアント側状態を丸ごとリセットし、
 // 次のユーザーに前のユーザーのキャッシュが見えないようにする。
-import { useUnsavedGuard } from "@/stores/unsavedGuard";
+import { useUnsavedGuard } from "@/stores/unsaved-guard";
 
 export const REDIRECT_MESSAGE_KEY = "redirectMessage";
 

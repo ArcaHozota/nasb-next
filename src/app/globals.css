@@ -295,7 +295,7 @@ a.glass-item:hover {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
 
-/* ===== PC版ホーム「開いた讃美歌集」(components/home/OpenHymnalHome.tsx) ===== */
+/* ===== PC版ホーム「開いた讃美歌集」(components/home/open-hymnal-home.tsx) ===== */
 .open-hymnal {
   /* 保留中の青: --book-blue: #284b71; */
   --book-accent: var(--primary);
@@ -502,7 +502,7 @@ a.glass-item:hover {
   line-height: 1.1;
 }
 
-/* 「前」「次」で紙をめくる演出(components/home/BookPageTurn.tsx)。StPageFlip の「soft」ページと同じく、
+/* 「前」「次」で紙をめくる演出(components/home/book-page-turn.tsx)。StPageFlip の「soft」ページと同じく、
    角の位置で紙を折り返し、折れた部分に紙の裏を、持ち上がった所に下の紙を見せる。
    形(clip-path)と位置(transform)は JS が角の位置に合わせて毎フレーム決める。
    実際のページは、この下で先に新しいページへ差し替わっている。 */

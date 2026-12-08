@@ -5,21 +5,21 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Book, Baseline, Cross } from "lucide-react";
-import api from "@/api/axios";
+import api from "@/lib/api/axios";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import Hint from "@/components/Hint";
+import Hint from "@/components/hint";
 import { useFeedbackStore } from "@/stores/feedback";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
-import PageBackground from "@/components/PageBackground";
+import PageBackground from "@/components/page-background";
 import { EMPTY_STRING, extractErrorMessage } from "@/lib/constants";
 import { verseNumberError } from "@/lib/verse";
 import { REQUIRED_MESSAGE } from "@/lib/form";
 import RedLetterEditor, {
   type RedLetterEditorHandle,
-} from "@/components/RedLetterEditor";
+} from "@/components/red-letter-editor";
 import { Input } from "@/components/ui/input";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
@@ -29,8 +29,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import ConfirmDialog from "@/components/ConfirmDialog";
-import BookCombobox from "@/components/BookCombobox";
+import ConfirmDialog from "@/components/confirm-dialog";
+import BookCombobox from "@/components/book-combobox";
 
 type BookOrChapter = { id: number; name: string };
 

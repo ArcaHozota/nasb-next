@@ -16,21 +16,21 @@ import {
   hymnKeys,
   type HymnPage,
   type HymnSummary,
-} from "@/api/hymns";
-import MobileHymnSheet from "@/components/home/MobileHymnSheet";
-import OpenHymnalHome from "@/components/home/OpenHymnalHome";
+} from "@/lib/api/hymns";
+import MobileHymnSheet from "@/components/home/mobile-hymn-sheet";
+import OpenHymnalHome from "@/components/home/open-hymnal-home";
 import { extractTerms } from "@/lib/lyrics";
 import {
   searchIndexQueryOptions,
   searchLocal,
   shouldSearchOnServer,
-} from "@/lib/localSearch";
+} from "@/lib/local-search";
 import { useFeedbackStore } from "@/stores/feedback";
 import { EMPTY_STRING, extractErrorMessage } from "@/lib/constants";
 import { downloadScoreOrToast } from "@/lib/download";
-import PageBackground from "@/components/PageBackground";
-import Hint from "@/components/Hint";
-import JerusalemCross from "@/components/JerusalemCross";
+import PageBackground from "@/components/page-background";
+import Hint from "@/components/hint";
+import JerusalemCross from "@/components/jerusalem-cross";
 import { cn } from "@/lib/utils";
 import { consumeRedirectMessage } from "@/lib/session";
 import { useMobileViewport } from "@/hooks/use-mobile-viewport";
@@ -74,7 +74,7 @@ const lineClass = (line: string) =>
   })[line] ?? EMPTY_STRING;
 
 // ===== カード部品(モバイルのカルーセル) =====
-// PC版は components/home/OpenHymnalHome.tsx(開いた讃美歌集)で表示する。
+// PC版は components/home/open-hymnal-home.tsx(開いた讃美歌集)で表示する。
 
 // 曲の詳細シートをカードと同じガラス風にする。
 // 色はカードの色(.glass-card.is-burgundy 等)に合わせ、カードの兄弟のように見せる。

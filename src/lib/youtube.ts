@@ -1,7 +1,7 @@
 // src/lib/youtube.ts
 // YouTube連携まわりの共通処理。
 
-import api from "@/api/axios";
+import api from "@/lib/api/axios";
 import { extractErrorMessage } from "@/lib/constants";
 
 // バックエンドの ProjectConstants.MESSAGE_YOUTUBE_REAUTH_REQUIRED と同じ文言。

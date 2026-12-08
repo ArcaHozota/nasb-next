@@ -6,8 +6,8 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
-import JerusalemCross from "@/components/JerusalemCross";
-import PcOnly from "@/components/PcOnly";
+import JerusalemCross from "@/components/jerusalem-cross";
+import PcOnly from "@/components/pc-only";
 import {
   Anchor,
   Package,
@@ -21,11 +21,11 @@ import {
   Search,
 } from "lucide-react";
 import axios from "axios";
-import api from "@/api/axios";
+import api from "@/lib/api/axios";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAuthStore } from "@/stores/auth";
 import { useFeedbackStore } from "@/stores/feedback";
-import { confirmLeave } from "@/lib/confirmLeave";
+import { confirmLeave } from "@/lib/confirm-leave";
 import { useGuardedNavigation } from "@/hooks/use-guarded-navigation";
 import { hardRedirectHome, SESSION_EXPIRED_MESSAGE } from "@/lib/session";
 import { Spinner } from "@/components/ui/spinner";
@@ -37,7 +37,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import Hint from "@/components/Hint";
+import Hint from "@/components/hint";
 import {
   Sidebar,
   SidebarContent,

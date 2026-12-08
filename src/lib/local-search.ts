@@ -1,4 +1,4 @@
-// src/lib/localSearch.ts
+// src/lib/local-search.ts
 // ホーム画面の「画面側検索」: 日本語・英語の入力を、ブラウザの中で曲名と歌詞に照らして並べ替える。
 //
 // 振り分け(shouldSearchOnServer):
@@ -9,8 +9,8 @@
 // 韓国語の歌詞は索引に含まれない(サーバー側のTF-IDF検索が受け持つ)。
 // TF-IDFは使わない: 歌詞のほぼ全曲が韓国語で、日本語・英語は一部の曲にしか無く、語の重みが偏るため。
 // 代わりに「文字列としてどれだけ似ているか」(部分一致 + 文字2-gramの被覆率)で順位をつける。
-import api from "@/api/axios";
-import { hymnKeys } from "@/api/hymns";
+import api from "@/lib/api/axios";
+import { hymnKeys } from "@/lib/api/hymns";
 
 // ===== 索引(GET /hymns/search-index) =====
 

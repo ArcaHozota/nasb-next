@@ -98,7 +98,7 @@ Noto 系は [src/app/fonts.ts](../src/app/fonts.ts) で Fontsource の CSS を�
 
 ### 5.1 ロゴ
 
-エルサレム十字は [JerusalemCross.tsx](../src/components/JerusalemCross.tsx) を使用する。ホームでは十字と文字を1つのボタンにまとめて検索をリセットし、管理サイドバーではメインメニューへ移動する。
+エルサレム十字は [jerusalem-cross.tsx](../src/components/jerusalem-cross.tsx) を使用する。ホームでは十字と文字を1つのボタンにまとめて検索をリセットし、管理サイドバーではメインメニューへ移動する。
 
 | 場所                         | 大きさ・色                                                                                                                                                                                         |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -135,7 +135,7 @@ Noto 系は [src/app/fonts.ts](../src/app/fonts.ts) で Fontsource の CSS を�
 - ページ送りは「← 前」「次 →」のボタン（クリック・キーボード）だけで行い、上の角から一定の速さで最後までめくる（約1000ms）。「次」は右から左、「前」は左から右。ページの角にマウスを乗せたときの折り返しや、角のクリック・ドラッグでのページ送りは設けない。
 - 動きを減らす設定では演出を省いてページを切り替える。
 
-根拠は [OpenHymnalHome.tsx](../src/components/home/OpenHymnalHome.tsx)、[BookPageTurn.tsx](../src/components/home/BookPageTurn.tsx)、[KeyStaff.tsx](../src/components/home/KeyStaff.tsx)、`globals.css` の `.open-hymnal`・`.book`・`.book-turn` 関連指定とする。
+根拠は [open-hymnal-home.tsx](../src/components/home/open-hymnal-home.tsx)、[book-page-turn.tsx](../src/components/home/book-page-turn.tsx)、[key-staff.tsx](../src/components/home/key-staff.tsx)、`globals.css` の `.open-hymnal`・`.book`・`.book-turn` 関連指定とする。
 
 ### 6.2 モバイル（幅768px未満）
 
@@ -207,11 +207,11 @@ Noto 系は [src/app/fonts.ts](../src/app/fonts.ts) で Fontsource の CSS を�
 
 ### 8.1 トースト
 
-[FeedbackHost.tsx](../src/components/FeedbackHost.tsx) で Sonner を画面下中央に置き、通常3秒で閉じる。背景は `border`（`#e5e7eb`）、文字色は `primary`（`#800020`）とする。文字は Noto Serif JP の太字（700）、14pxで中央に揃える。枠なし、小さい角丸、左右16px・上下12pxの余白と影を付ける。
+[feedback-host.tsx](../src/components/feedback-host.tsx) で Sonner を画面下中央に置き、通常3秒で閉じる。背景は `border`（`#e5e7eb`）、文字色は `primary`（`#800020`）とする。文字は Noto Serif JP の太字（700）、14pxで中央に揃える。枠なし、小さい角丸、左右16px・上下12pxの余白と影を付ける。
 
 ### 8.2 確認ダイアログ
 
-[ConfirmDialog.tsx](../src/components/ConfirmDialog.tsx) の AlertDialog を共通で使用する。書体は `.noto-serif` とし、タイトルとボタンは太字（700）、メッセージはセミボールド（600）で表示する。操作ボタンは shadcn/ui Nova 標準のフッターに配置する。狭い画面ではタイトルとメッセージを中央に揃え、ボタンを縦に並べる。`sm` 以上ではタイトルとメッセージを左に揃え、ボタンを右寄せで横に並べる。
+[confirm-dialog.tsx](../src/components/confirm-dialog.tsx) の AlertDialog を共通で使用する。書体は `.noto-serif` とし、タイトルとボタンは太字（700）、メッセージはセミボールド（600）で表示する。操作ボタンは shadcn/ui Nova 標準のフッターに配置する。狭い画面ではタイトルとメッセージを中央に揃え、ボタンを縦に並べる。`sm` 以上ではタイトルとメッセージを左に揃え、ボタンを右寄せで横に並べる。
 
 | 場面                                         | タイトル     | ボタン       |
 | -------------------------------------------- | ------------ | ------------ |

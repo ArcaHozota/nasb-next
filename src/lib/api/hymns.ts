@@ -1,9 +1,9 @@
-// src/api/hymns.ts
+// src/lib/api/hymns.ts
 // 賛美歌まわりの型・取得関数・React Query のキーを一か所にまとめる。
 // 画面ごとに同じ型や GET /hymns の呼び出しを書かないようにし、
 // 追加・編集・削除のあとは invalidateHymns() で関係する画面のキャッシュをまとめて捨てる。
 import type { QueryClient } from "@tanstack/react-query";
-import api from "@/api/axios";
+import api from "@/lib/api/axios";
 
 /**
  * 一致度。CADMIUM=よく一致 / BURGUNDY=一致 / NAPLES=やや一致 / SNOWY=関連(一致なし)。

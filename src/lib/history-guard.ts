@@ -1,4 +1,4 @@
-import { confirmLeave, needsLeaveConfirm } from "./confirmLeave";
+import { confirmLeave, needsLeaveConfirm } from "./confirm-leave";
 
 // popstate は取り消せないため、確認中は元の履歴項目へ戻し、承諾時だけ移動を再実行する。
 // 履歴の位置を Next の state と一緒に保持し、複数項目をまたぐ「戻る」「進む」にも対応する。

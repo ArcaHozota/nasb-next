@@ -1,9 +1,9 @@
 import { create } from "zustand";
-import api from "@/api/axios";
+import api from "@/lib/api/axios";
 import type { PlaylistStatus } from "@/lib/youtube";
 import { useCsrfStore } from "./csrf";
 import { useFeedbackStore } from "./feedback";
-import { useUnsavedGuard } from "./unsavedGuard";
+import { useUnsavedGuard } from "./unsaved-guard";
 
 type Job = { controller: AbortController; id?: string };
 export const usePlaylistJob = create<{ job: Job | null; progress: string }>(

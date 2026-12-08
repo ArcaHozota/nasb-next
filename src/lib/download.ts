@@ -2,7 +2,7 @@
 // 楽譜(PDF)のダウンロードと、Blob 応答のエラーメッセージ読み取り。
 // ホーム・賛美歌一覧・楽譜アップロードのモーダルで共通に使う。
 import axios from "axios";
-import api from "@/api/axios";
+import api from "@/lib/api/axios";
 import { extractErrorMessage } from "@/lib/constants";
 import { useFeedbackStore } from "@/stores/feedback";
 

@@ -28,9 +28,9 @@ import { IdCard, Eye, EyeOff, Zap, Trash2, SquarePlay } from "lucide-react";
 import { useDuplicateCheck } from "@/hooks/use-duplicate-check";
 import { useGuardedNavigation } from "@/hooks/use-guarded-navigation";
 import { useUnsavedChanges } from "@/hooks/use-unsaved-changes";
-import { confirmLeave } from "@/lib/confirmLeave";
-import { useUnsavedGuard } from "@/stores/unsavedGuard";
-import api from "@/api/axios";
+import { confirmLeave } from "@/lib/confirm-leave";
+import { useUnsavedGuard } from "@/stores/unsaved-guard";
+import api from "@/lib/api/axios";
 import { Input } from "@/components/ui/input";
 import {
   Field,
@@ -58,8 +58,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
-import Hint from "@/components/Hint";
-import PageBackground from "@/components/PageBackground";
+import Hint from "@/components/hint";
+import PageBackground from "@/components/page-background";
 
 // 背景画像の上でも読みやすいよう、入力欄は白ベタにする。
 // フォーカス時の枠・リングは Input 標準の色(ring = burgundy)。

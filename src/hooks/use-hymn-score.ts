@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { scoreKeysQueryOptions } from "@/lib/scoreKeys";
+import { scoreKeysQueryOptions } from "@/lib/score-keys";
 
 export type ScoreStaffState = "ready" | "loading" | "empty" | "downloading";
 

@@ -1,4 +1,4 @@
-// src/components/PageBackground.tsx
+// src/components/page-background.tsx
 // 画面全体の背景画像(画面に固定、コンテンツの背面)。各画面で共通に使う。
 export default function PageBackground({ src }: { src: string }) {
   return (
