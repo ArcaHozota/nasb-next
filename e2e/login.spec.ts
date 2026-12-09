@@ -167,27 +167,30 @@ test("入力欄: キーボードで選ぶと明るい burgundy のリングが�
   await page.getByLabel("パスワード").focus();
   await page.keyboard.press("Shift+Tab");
   await expect(username).toHaveCSS("border-top-color", "rgb(128, 0, 32)");
-  await expect(username).toHaveCSS("box-shadow", /rgba\(192, 64, 95, 0\.7\) 0px 0px 0px 3px/);
+  await expect(username).toHaveCSS(
+    "box-shadow",
+    /rgba\(192, 64, 95, 0\.7\) 0px 0px 0px 3px/,
+  );
 
   // 自動入力はテストのブラウザでは起こせないため、ルールが入っていることを確かめる
-  const autofill = await page.evaluate(() =>
-    [...document.styleSheets].flatMap((sheet) => {
-      try {
-        return [...sheet.cssRules];
-      } catch {
-        return [];
-      }
-    })
-      .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule)
-      .find((r) => r.selectorText.includes(":-webkit-autofill"))
-      ?.style.boxShadow ?? "",
+  const autofill = await page.evaluate(
+    () =>
+      [...document.styleSheets]
+        .flatMap((sheet) => {
+          try {
+            return [...sheet.cssRules];
+          } catch {
+            return [];
+          }
+        })
+        .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule)
+        .find((r) => r.selectorText.includes(":-webkit-autofill"))?.style
+        .boxShadow ?? "",
   );
   expect(autofill).toContain("inset 0 0 0 1000px var(--background)");
 });
 
-test("入力欄: 401 のときは両方を赤枠にし、打ち直すと外す", async ({
-  page,
-}) => {
+test("入力欄: 401 のときは両方を赤枠にし、打ち直すと外す", async ({ page }) => {
   await page.clock.install();
   await mockApi(page, { login: { status: 401 } });
   await page.goto("/login");
@@ -213,7 +216,10 @@ test("入力欄: 401 のときは両方を赤枠にし、打ち直すと外す",
     await expect(input).toHaveAttribute("aria-invalid", "true");
     await expect(input).toHaveAttribute("aria-describedby", "login-error");
     await expect(input).toHaveCSS("border-top-color", destructive);
-    await expect(input).toHaveCSS("box-shadow", /rgba\(248, 113, 113, 0\.6\) 0px 0px 0px 3px/);
+    await expect(input).toHaveCSS(
+      "box-shadow",
+      /rgba\(248, 113, 113, 0\.6\) 0px 0px 0px 3px/,
+    );
   }
 
   // どちらかを打ち直したら、両方とも外す
@@ -238,11 +244,16 @@ test("入力欄: サーバーエラー(500)では赤枠にしない", async ({ p
     page.getByRole("form", { name: "ログイン" }).getByRole("alert"),
   ).toContainText("ログインできませんでした");
   for (const label of ["ユーザ名", "パスワード"]) {
-    await expect(page.getByLabel(label)).toHaveAttribute("aria-invalid", "false");
+    await expect(page.getByLabel(label)).toHaveAttribute(
+      "aria-invalid",
+      "false",
+    );
   }
 });
 
-test("入力欄: ラベルとの間は5px、欄の下は次のラベルまで23px・ボタンまで24px", async ({ page }) => {
+test("入力欄: ラベルとの間は5px、欄の下は次のラベルまで23px・ボタンまで24px", async ({
+  page,
+}) => {
   await mockApi(page, {});
   await page.goto("/login");
   const card = page.locator("[data-login-card]");

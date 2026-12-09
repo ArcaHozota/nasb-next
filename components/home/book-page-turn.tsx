@@ -56,7 +56,10 @@ export function livePages(book: HTMLElement | null) {
 }
 
 /** めくる前のページ(表と、着地する側)を複製しておく。ページを差し替える前に呼ぶ */
-export function captureTurnPages(book: HTMLElement | null, direction: Direction) {
+export function captureTurnPages(
+  book: HTMLElement | null,
+  direction: Direction,
+) {
   const pages = livePages(book);
   if (!pages) return null;
   const [front, landing] =
@@ -97,7 +100,7 @@ function clipHalfPlane(poly: Pt[], o: Pt, n: Pt): Pt[] {
     const sa = side(a);
     const sb = side(b);
     if (sa >= 0) out.push(a);
-    if ((sa >= 0) !== (sb >= 0)) {
+    if (sa >= 0 !== sb >= 0) {
       const t = sa / (sa - sb);
       out.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
     }
@@ -221,12 +224,20 @@ export class SoftPage {
     const outerShadow = div("book-turn-shadow book-turn-shadow--outer");
     outerClip.append(outerShadow);
     // めくる紙の表のうち、まだ折れていない部分
-    const front = host(content.front, this.W, "book-turn-front", this.frontRect);
+    const front = host(
+      content.front,
+      this.W,
+      "book-turn-front",
+      this.frontRect,
+    );
     // 折れて裏返った部分(紙の裏)。綴じ目の手前と向こう(着地側は横に縮める)で2つに分けて描く
     const flaps = [0, 1].map(() => {
       const clip = div("book-turn-clip");
       const back = host(
-        { ...content.back, node: content.back.node.cloneNode(true) as HTMLElement },
+        {
+          ...content.back,
+          node: content.back.node.cloneNode(true) as HTMLElement,
+        },
         this.landingW,
         "book-turn-back",
       );
@@ -291,7 +302,8 @@ export class SoftPage {
       2 * dot * n.y,
     ];
     const flap = lifted.map((q) => apply(reflect, q));
-    const toBook = (pts: Pt[], m2: Mat = this.toBook) => pts.map((q) => apply(m2, q));
+    const toBook = (pts: Pt[], m2: Mat = this.toBook) =>
+      pts.map((q) => apply(m2, q));
 
     // 表の折れていない部分(複製はページの位置に置いてあるので、ページの中の座標で切る)
     const local = stays.map((q) => ({
@@ -327,8 +339,14 @@ export class SoftPage {
     const sheetToDrawn = compose(reflect, backToSheet);
     const shrink: Mat = [k, 0, 0, 1, 0, 0];
     const halves: { poly: Pt[]; post: Mat }[] = [
-      { poly: clipHalfPlane(flap, { x: 0, y: 0 }, { x: 1, y: 0 }), post: [1, 0, 0, 1, 0, 0] },
-      { poly: clipHalfPlane(flap, { x: 0, y: 0 }, { x: -1, y: 0 }), post: shrink },
+      {
+        poly: clipHalfPlane(flap, { x: 0, y: 0 }, { x: 1, y: 0 }),
+        post: [1, 0, 0, 1, 0, 0],
+      },
+      {
+        poly: clipHalfPlane(flap, { x: 0, y: 0 }, { x: -1, y: 0 }),
+        post: shrink,
+      },
     ];
     const innerW = (width * 3) / 4;
     halves.forEach(({ poly, post }, i) => {

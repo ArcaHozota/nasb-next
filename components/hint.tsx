@@ -35,7 +35,9 @@ export default function Hint({
       <TooltipTrigger
         render={
           wrapDisabled ? (
-            <span className={wrapperClassName ?? "inline-flex"}>{children}</span>
+            <span className={wrapperClassName ?? "inline-flex"}>
+              {children}
+            </span>
           ) : (
             children
           )

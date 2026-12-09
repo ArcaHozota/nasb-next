@@ -47,7 +47,10 @@ const json = (route: Route, status: number, body: unknown) =>
     body: JSON.stringify(body),
   });
 
-export async function mockApi(page: Page, opts: Options = {}): Promise<MockApi> {
+export async function mockApi(
+  page: Page,
+  opts: Options = {},
+): Promise<MockApi> {
   const state: MockApi = { calls: [], hymns: [...(opts.hymns ?? [])] };
   let loggedIn = opts.loggedIn ?? false;
 
@@ -104,7 +107,10 @@ export async function mockApi(page: Page, opts: Options = {}): Promise<MockApi> 
     }
 
     // ランダム選択(画面内の検索ボタン / ヘッダーの検索)。先頭から5曲を返す
-    if ((path === "/hymns/random" || path === "/common/search") && method === "GET") {
+    if (
+      (path === "/hymns/random" || path === "/common/search") &&
+      method === "GET"
+    ) {
       return json(route, 200, state.hymns.slice(0, 5));
     }
 

@@ -108,21 +108,21 @@ PC ホームは金彩の装飾写本をイメージした見開きとし、左�
 
 ### 4.1 構成要素
 
-| 領域                             | 責務                                                                                                                              |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `app/layout.tsx`・`fonts.ts` | HTML の言語・タイトル・アイコン、全体の CSS・フォントと Provider の適用                                                           |
-| `app/providers.tsx`          | QueryClientProvider、共通 TooltipProvider、FeedbackHost、起動時 CSRF 取得                                                         |
-| `app` 配下の `page.tsx`      | 画面と画面単位の状態。`(admin)/layout.tsx` は認証確認・セッション確認・共通ナビゲーション                                         |
-| `components`                 | 賛美歌フォーム、楽譜登録、歌詞、調の選択、赤字エディタ、通知等の共通部品                                                          |
-| `components/home`            | PC ホームの見開き表示と、SVG で調号を描く五線譜                                                                                   |
-| `components/ui`              | shadcn/ui CLI が生成する Base UI + Nova の公式部品。Button、Dialog、Sidebar、Table、Carousel 等                                   |
+| 領域                         | 責務                                                                                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `app/layout.tsx`・`fonts.ts` | HTML の言語・タイトル・アイコン、全体の CSS・フォントと Provider の適用                                                             |
+| `app/providers.tsx`          | QueryClientProvider、共通 TooltipProvider、FeedbackHost、起動時 CSRF 取得                                                           |
+| `app` 配下の `page.tsx`      | 画面と画面単位の状態。`(admin)/layout.tsx` は認証確認・セッション確認・共通ナビゲーション                                           |
+| `components`                 | 賛美歌フォーム、楽譜登録、歌詞、調の選択、赤字エディタ、通知等の共通部品                                                            |
+| `components/home`            | PC ホームの見開き表示と、SVG で調号を描く五線譜                                                                                     |
+| `components/ui`              | shadcn/ui CLI が生成する Base UI + Nova の公式部品。Button、Dialog、Sidebar、Table、Carousel 等                                     |
 | `stores`                     | Zustand による認証（auth）、CSRF（csrf）、通知・確認（feedback）、未保存状態（unsaved-guard）、作成中のプレイリスト（playlist-job） |
-| `hooks`                      | ホームの画面幅判定、遅延反映、未保存確認、プレイリスト作成の共通処理。`use-mobile.ts` は公式 Sidebar に付属する生成ファイル       |
-| `lib`                        | 検索、歌詞照合、調号、ダウンロード、プレイリストのポーリング、入力検証、ページ番号等。`utils.ts` は shadcn/ui の `cn`             |
-| `lib/api`                    | Axios 共通設定、賛美歌 API の型・取得関数・クエリキー                                                                             |
-| `app/globals.css`            | デザイントークン、ガラス表現、書体のクラス、赤字エディタ、見開きホーム                                                            |
-| `public/assets`                  | 背景画像、メニュー用 SVG 等。固定パスで配信                                                                                       |
-| `e2e`                            | API モックと Playwright による画面操作テスト                                                                                      |
+| `hooks`                      | ホームの画面幅判定、遅延反映、未保存確認、プレイリスト作成の共通処理。`use-mobile.ts` は公式 Sidebar に付属する生成ファイル         |
+| `lib`                        | 検索、歌詞照合、調号、ダウンロード、プレイリストのポーリング、入力検証、ページ番号等。`utils.ts` は shadcn/ui の `cn`               |
+| `lib/api`                    | Axios 共通設定、賛美歌 API の型・取得関数・クエリキー                                                                               |
+| `app/globals.css`            | デザイントークン、ガラス表現、書体のクラス、赤字エディタ、見開きホーム                                                              |
+| `public/assets`              | 背景画像、メニュー用 SVG 等。固定パスで配信                                                                                         |
+| `e2e`                        | API モックと Playwright による画面操作テスト                                                                                        |
 
 Next.js 16、React 19、TypeScript、Tailwind CSS v4、shadcn/ui（Base UI + Nova）、Zustand、TanStack React Query、Axios、Embla Carousel、Lucide を使用する。インストールされた版はロックファイルで固定する。
 
@@ -303,6 +303,7 @@ TanStack Query の既定値は `staleTime: 30秒`、取得失敗時の再試行�
 | `pnpm install --frozen-lockfile`        | CI・Docker と同じ、ロックファイルを変更しない導入                     |
 | `pnpm dev`                              | ポート3000の開発サーバー。開発時の API 転送を有効化                   |
 | `pnpm lint`・`pnpm lint:fix`            | ESLint による静的解析・自動修正                                       |
+| `pnpm format`・`pnpm format:check`      | Prettier によるソース全体の整形・整形漏れの確認                       |
 | `pnpm typecheck`                        | `tsc --noEmit` による型検査                                           |
 | `pnpm test`・`pnpm test:watch`          | Jest の一括実行・監視実行                                             |
 | `pnpm build`                            | Next.js の本番向けビルドと standalone 出力の生成                      |
@@ -312,6 +313,8 @@ TanStack Query の既定値は `staleTime: 30秒`、取得失敗時の再試行�
 | `docker build .`                        | Node.js による配信イメージの作成                                      |
 
 [ESLint の設定](../eslint.config.mjs) では、公式部品をそのまま管理するため、`use-mobile.ts` と `carousel.tsx` の `react-hooks/set-state-in-effect`、`sidebar.tsx` の `react-hooks/purity` にファイル単位の例外を設ける。前者は Effect 内の初期値の設定、後者は読み込み表示の幅を決める乱数が対象となった箇所である。アプリ側には両方のルールを適用する。公式部品を再生成したときは、差分と例外の要否を確認してから Lint・型検査・E2E を実行する。
+
+整形は [Prettier](../.prettierrc) の既定の書式（二重引用符・セミコロンあり等）で揃える。保存のたびには整形せず、`pnpm format` でソース全体を一度に整形する。公式部品（`components/ui/`・`hooks/use-mobile.ts`）は CLI の生成コードをそのまま保つため、[.prettierignore](../.prettierignore) で整形の対象から外す。`.gitignore` に書いたもの（`node_modules`・`.next`・Playwright の出力等）は Prettier が自動で除外する。
 
 ユニットテストは [jest.config.mjs](../jest.config.mjs) の `next/jest` 設定で `**/*.test.ts` を実行する。既定は Node 環境とし、DOM が必要なファイルでは `@jest-environment jsdom` を指定する。検索の振り分けと順位、歌詞照合、調号、ページ番号、名称サイズ、必須チェック、Base64、Blob 保存・エラー、CSRF 再送・401、プレイリスト進捗・タイムアウト等を確認する。
 

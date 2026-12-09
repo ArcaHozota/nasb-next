@@ -1,5 +1,12 @@
 /** @jest-environment jsdom */
-import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest,
+} from "@jest/globals";
 import { saveBlob } from "./download";
 
 describe("saveBlob", () => {
@@ -16,15 +23,15 @@ describe("saveBlob", () => {
 
   it("ファイル名つきのリンクをクリックし、リンクは片付ける", () => {
     const clicked: { href: string; download: string; inDom: boolean }[] = [];
-    jest.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(
-      function (this: HTMLAnchorElement) {
+    jest
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(function (this: HTMLAnchorElement) {
         clicked.push({
           href: this.href,
           download: this.download,
           inDom: document.body.contains(this),
         });
-      },
-    );
+      });
 
     saveBlob(new Blob(["pdf"]), "123(Bb).pdf");
 
@@ -35,7 +42,9 @@ describe("saveBlob", () => {
   });
 
   it("URL はクリック直後ではなく、少し待ってから解放する", () => {
-    jest.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    jest
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
 
     saveBlob(new Blob(["pdf"]), "1.pdf");
     expect(URL.revokeObjectURL).not.toHaveBeenCalled();

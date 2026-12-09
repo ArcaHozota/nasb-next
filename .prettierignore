@@ -1,0 +1,9 @@
+# .gitignore に書いたもの(node_modules・.next・Playwright の出力など)は、Prettier が自動で除外する。
+
+# shadcn/ui の公式部品は CLI の生成コードをそのまま使う(直接の編集は禁止)ため、整形しない
+components/ui/
+hooks/use-mobile.ts
+
+# 自動生成・配信用のファイル
+pnpm-lock.yaml
+public/

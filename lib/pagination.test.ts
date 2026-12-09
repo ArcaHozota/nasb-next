@@ -8,7 +8,15 @@ describe("getPageItems", () => {
   });
 
   it("中央にいるときは両側を省略する(siblingCount=1)", () => {
-    expect(getPageItems(5, 20)).toEqual([1, "ellipsis", 4, 5, 6, "ellipsis", 20]);
+    expect(getPageItems(5, 20)).toEqual([
+      1,
+      "ellipsis",
+      4,
+      5,
+      6,
+      "ellipsis",
+      20,
+    ]);
   });
 
   it("先頭・末尾に寄っていても同じ個数が並ぶ", () => {

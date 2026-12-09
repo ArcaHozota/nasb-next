@@ -15,5 +15,9 @@ function getSnapshot() {
 
 // ホームは幅が判明してから、PC・モバイルのどちらの一覧を取得するか決める。
 export function useMobileViewport() {
-  return useSyncExternalStore<boolean | null>(subscribe, getSnapshot, () => null);
+  return useSyncExternalStore<boolean | null>(
+    subscribe,
+    getSnapshot,
+    () => null,
+  );
 }

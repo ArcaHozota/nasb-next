@@ -20,7 +20,10 @@ export const base64ToUtf8 = (str: string): string => {
 import type { AxiosError } from "axios";
 
 /** Axios エラー・応答本文から表示用の文言を取り出す。通常の Error は既定文言にする。 */
-export const extractErrorMessage = (value: unknown, fallback: string): string => {
+export const extractErrorMessage = (
+  value: unknown,
+  fallback: string,
+): string => {
   const data =
     value && typeof value === "object" && "response" in value
       ? (value as AxiosError<unknown>).response?.data

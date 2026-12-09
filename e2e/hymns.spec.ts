@@ -10,10 +10,14 @@ test.describe("賛美歌一覧", () => {
     await expect(page.getByRole("button", { name: "削除" })).toHaveCount(10);
 
     const pageSize = page.getByRole("combobox", { name: "1ページの件数" });
-    await expect(pageSize.getByText("10件/ページ", { exact: true })).toBeVisible();
+    await expect(
+      pageSize.getByText("10件/ページ", { exact: true }),
+    ).toBeVisible();
     await pageSize.click();
     await page.getByRole("option", { name: "5件/ページ", exact: true }).click();
-    await expect(pageSize.getByText("5件/ページ", { exact: true })).toBeVisible();
+    await expect(
+      pageSize.getByText("5件/ページ", { exact: true }),
+    ).toBeVisible();
     await expect(page.getByText("全11件 / 1 / 3ページ")).toBeVisible();
   });
 
@@ -21,19 +25,25 @@ test.describe("賛美歌一覧", () => {
     const hymns = makeHymns(1);
     const scorePath = `/api/hymns/${hymns[0].id}/score`;
     await mockApi(page, { loggedIn: true, hymns });
-    await page.route((url) => url.pathname === scorePath, async (route) => {
-      const url = new URL(route.request().url());
-      if (url.searchParams.has("keysOnly")) {
-        await route.fulfill({
-          json: [
-            { chord: "Ab", isOriginal: false },
-            { chord: "G", isOriginal: true },
-          ],
-        });
-      } else {
-        await route.fulfill({ contentType: "application/pdf", body: "%PDF-1.4" });
-      }
-    });
+    await page.route(
+      (url) => url.pathname === scorePath,
+      async (route) => {
+        const url = new URL(route.request().url());
+        if (url.searchParams.has("keysOnly")) {
+          await route.fulfill({
+            json: [
+              { chord: "Ab", isOriginal: false },
+              { chord: "G", isOriginal: true },
+            ],
+          });
+        } else {
+          await route.fulfill({
+            contentType: "application/pdf",
+            body: "%PDF-1.4",
+          });
+        }
+      },
+    );
     await page.goto("/hymns");
 
     const trigger = page.getByRole("button", { name: "楽譜をダウンロード" });

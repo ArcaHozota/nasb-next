@@ -24,12 +24,10 @@ export const scoreKeysQueryOptions = (id: string) => ({
     });
     const list = Array.isArray(data) ? data : [];
     return list
-      .map(
-        (k: { chord: string; isOriginal?: boolean | string }): ScoreKey => ({
-          chord: k.chord,
-          isOriginal: k.isOriginal === true || k.isOriginal === "true",
-        }),
-      )
+      .map((k: { chord: string; isOriginal?: boolean | string }): ScoreKey => ({
+        chord: k.chord,
+        isOriginal: k.isOriginal === true || k.isOriginal === "true",
+      }))
       .sort(
         (a: ScoreKey, b: ScoreKey) => keyOrder(a.chord) - keyOrder(b.chord),
       );

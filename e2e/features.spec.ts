@@ -44,7 +44,8 @@ test("賛美歌一覧のプレイリスト作成は、検索条件だけを送�
     page.waitForResponse((response) => {
       const url = new URL(response.url());
       return (
-        url.pathname === "/api/hymns" && url.searchParams.get("keyword") === "賛美"
+        url.pathname === "/api/hymns" &&
+        url.searchParams.get("keyword") === "賛美"
       );
     }),
     search.press("Enter"),
@@ -171,7 +172,9 @@ test.describe("確認ダイアログ(タイトルと「いいえ」「はい」�
     await expect(page).toHaveURL(/\/mainmenu$/);
   });
 
-  test("サイドバーのユーザーメニューからもログアウトを確認できる", async ({ page }) => {
+  test("サイドバーのユーザーメニューからもログアウトを確認できる", async ({
+    page,
+  }) => {
     await mockApi(page, { loggedIn: true });
     await page.goto("/mainmenu");
 

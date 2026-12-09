@@ -23,8 +23,12 @@ test("画面幅768pxでカルーセルとPCの目次を切り替える", async (
   const book = page.locator(".book");
   const left = book.locator(".book-page--left");
   const right = book.locator(".book-page--right");
-  const leftWidth = await left.evaluate((el) => el.getBoundingClientRect().width);
-  const rightWidth = await right.evaluate((el) => el.getBoundingClientRect().width);
+  const leftWidth = await left.evaluate(
+    (el) => el.getBoundingClientRect().width,
+  );
+  const rightWidth = await right.evaluate(
+    (el) => el.getBoundingClientRect().width,
+  );
   expect(leftWidth / rightWidth).toBeCloseTo(454 / 736, 3);
 
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -45,7 +49,9 @@ test("ホーム一覧の空白のエラー文言には既定の通知を表示�
   );
   await page.goto("/home");
   const toast = page.locator("[data-sonner-toast]");
-  const message = toast.getByText("データの取得に失敗しました", { exact: true });
+  const message = toast.getByText("データの取得に失敗しました", {
+    exact: true,
+  });
   await expect(message).toBeVisible();
   await expect(toast).toHaveCSS("background-color", "rgb(229, 231, 235)");
   await expect(message).toHaveCSS("color", "rgb(128, 0, 32)");
@@ -208,13 +214,17 @@ test("右ページ: 曲名に番号を付けず、YouTube ボタンは曲名の�
   const articleBox = await article.boundingBox();
 
   // 調ボタンはオリジナルキーも含めて同じ大きさ
-  const keys = article.getByRole("group", { name: "調を選ぶ" }).getByRole("button");
+  const keys = article
+    .getByRole("group", { name: "調を選ぶ" })
+    .getByRole("button");
   await expect(keys).toHaveCount(3);
   for (const key of await keys.all()) {
     await expect(key).toHaveCSS("width", "44px");
     await expect(key).toHaveCSS("height", "30px");
   }
-  await expect(article.getByRole("button", { name: /^G\s*\(オリジナルキー\)$/ })).toBeVisible();
+  await expect(
+    article.getByRole("button", { name: /^G\s*\(オリジナルキー\)$/ }),
+  ).toBeVisible();
 
   // 長い曲名に切り替えても、YouTube ボタンは同じ右上の位置のまま
   await page.locator("button[data-hymn-row]").nth(1).click();
@@ -223,5 +233,3 @@ test("右ページ: 曲名に番号を付けず、YouTube ボタンは曲名の�
   expect(long).toEqual(short);
   expect(short!.y - articleBox!.y).toBeLessThan(40);
 });
-
-

@@ -94,7 +94,6 @@ button:not(:disabled) {
    shadcn/ui のコンポーネント(data-slot 属性を持つ要素)だけに限定して適用する。
    @layer base なので border-primary 等のユーティリティクラスが指定されていればそちらが優先される。 */
 @layer base {
-
   [data-slot],
   [data-slot] * {
     border-color: var(--border);
@@ -220,13 +219,13 @@ button:not(:disabled) {
   background-color: var(--color-gray-300);
 }
 
-.personal-youtube-switch>[data-slot="switch-thumb"] {
+.personal-youtube-switch > [data-slot="switch-thumb"] {
   width: 1.625rem;
   height: 1.625rem;
   box-shadow: 0 1px 3px #0005;
 }
 
-.personal-youtube-switch>[data-slot="switch-thumb"][data-checked] {
+.personal-youtube-switch > [data-slot="switch-thumb"][data-checked] {
   translate: 1.625rem 0;
 }
 
@@ -251,7 +250,9 @@ a.glass-item:hover {
 /* ===== RedLetterEditor ===== */
 .noto-serif,
 .noto-serif * {
-  font-family: var(--font-noto-serif-jp), var(--font-noto-serif-kr), "Noto Serif JP", "Noto Serif KR", serif !important;
+  font-family:
+    var(--font-noto-serif-jp), var(--font-noto-serif-kr), "Noto Serif JP",
+    "Noto Serif KR", serif !important;
 }
 
 .noto-sans,
@@ -305,7 +306,8 @@ a.glass-item:hover {
   --book-right: #faf0d4;
   --book-hover: #f0e3c1;
   --book-selected: #e6dec6;
-  --book-paper: radial-gradient(ellipse at 12% 8%, #ac7c3e24, transparent 44%),
+  --book-paper:
+    radial-gradient(ellipse at 12% 8%, #ac7c3e24, transparent 44%),
     radial-gradient(ellipse at 94% 96%, #90612d28, transparent 40%),
     url("/assets/hymnal-parchment.webp");
   display: flex;
@@ -313,7 +315,9 @@ a.glass-item:hover {
   min-height: 100svh;
   background: #2b1519;
   color: #2b1d14;
-  font-family: var(--font-noto-serif-jp), var(--font-noto-serif-kr), "Noto Serif JP", "Noto Serif KR", serif;
+  font-family:
+    var(--font-noto-serif-jp), var(--font-noto-serif-kr), "Noto Serif JP",
+    "Noto Serif KR", serif;
 }
 
 .open-hymnal .noto-serif-kr {
@@ -355,16 +359,24 @@ a.glass-item:hover {
   --book-right-size: 736;
   --book-spread-size: calc(var(--book-left-size) + var(--book-right-size));
   --book-cover-edge: 4px;
-  --book-contents-width: calc(100% * var(--book-left-size) / var(--book-spread-size));
+  --book-contents-width: calc(
+    100% * var(--book-left-size) / var(--book-spread-size)
+  );
   position: relative;
   isolation: isolate;
   display: flex;
-  width: min(calc(var(--book-spread-size) * 1px + 2 * var(--book-cover-edge)), 100%);
+  width: min(
+    calc(var(--book-spread-size) * 1px + 2 * var(--book-cover-edge)),
+    100%
+  );
   height: 740px;
   border: var(--book-cover-edge) solid #24364b;
   border-bottom-width: 6px;
   border-radius: 3px;
-  box-shadow: 0 2px 0 #917042, 0 5px 0 #1b2838, 0 18px 40px #0007;
+  box-shadow:
+    0 2px 0 #917042,
+    0 5px 0 #1b2838,
+    0 18px 40px #0007;
 }
 
 .book-page {
@@ -377,7 +389,10 @@ a.glass-item:hover {
   /* 金の二重枠(彩飾写本)。上下は枠線、左右は下の box-shadow で同じ二重線を描き、四辺を囲む */
   border-block: 3px double var(--book-gold);
   background-image: var(--book-paper);
-  background-size: 100% 100%, 100% 100%, 256px 256px;
+  background-size:
+    100% 100%,
+    100% 100%,
+    256px 256px;
   background-blend-mode: normal, normal, multiply;
 }
 
@@ -475,7 +490,7 @@ a.glass-item:hover {
 
 /* 五線譜は 300×72 が原寸。大きさは右ページの幅(cqi)だけで決め、横の調名の長さ
    (「・オリジナルキー」の有無など)では変えない。右ページが狭いときだけ、その幅の半分まで縮める */
-.book-staff>svg {
+.book-staff > svg {
   flex-shrink: 0;
   width: min(300px, 50cqi);
   height: auto;
